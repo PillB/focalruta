@@ -137,9 +137,10 @@ html:not(.fc-js) .fc-o-date,html:not(.fc-can-ics) .fc-o-ics{display:none}
 
 @supports not selector(:has(*)){.fc-shot,.fc-slot,.fc-panel,.fc-plan-name,.fc-pack,.fc-who{display:block}.fc-tabs{position:static}}
 @media(min-width:620px){.fc-grid{grid-template-columns:1fr 1fr}}
-/* Z10: on a phone the choices are 44 px tall, the smallest comfortable target, so the three rows of them
-   leave more of the first screen to the shots. */
-@media(max-width:599px){.fc-option>span{min-height:44px}}
+/* Z10: on a phone the first screen goes to the light, the three choices and the first shot: the subtitle and the headings
+   of the light and the shots are left to screen readers (the line on the light now says «en Lima», the bar says «Tomas»),
+   and the choices are 44 px tall. */
+@media(max-width:599px){:is(.fc-sub,.fc-sun>h2,.fc-panel-shots>h2){position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.fc-sun{margin-top:10px;padding-top:10px}.fc-sun-slots{margin-top:0}.fc-option>span{min-height:44px}.fc-hero{padding-top:12px;padding-bottom:12px}.fc-panel{margin-top:12px}.fc-listhead{margin-top:8px}}
 @media(min-width:900px){.fc-app{padding-bottom:32px}.fc-tabs{position:sticky;top:0;bottom:auto;margin-top:12px;border:1.5px solid var(--fc-line);border-radius:14px}.fc-next{bottom:24px;right:24px}}
 @media(prefers-reduced-motion:reduce){.fc-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{@page{size:A4;margin:10mm}.fc-access summary::after{display:none}.fc-access::details-content{content-visibility:visible}.fc-app{max-width:none;padding:0;background:#fff;color:#000;font-size:10pt}.fc-tabs,.fc-next,.fc-opts,.fc-group,.fc-listhead,.fc-listfoot,.fc-more,.fc-check-wrap,.fc-note{display:none!important}.fc-hero{background:#fff;color:#000;border:1px solid #000;padding:6pt}.fc-hero *{color:#000!important}.fc-shots{columns:2;column-gap:8pt}.fc-shot{break-inside:avoid;padding:5pt;margin-bottom:5pt;border-radius:4pt;content-visibility:visible}.fc-name{padding-right:0;font-size:10pt}.fc-v-exposure{font-size:13pt}.fc-v-note,.fc-light,.fc-geo,.fc-who{font-size:8.5pt}}

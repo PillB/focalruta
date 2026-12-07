@@ -72,7 +72,7 @@ def modal(fragment: str) -> str:
         '<div id="field-card-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Tarjeta de campo">\n'
         '  <div class="fc-modal-card">\n'
         '    <div class="fc-modal-bar"><button type="button" onclick="closeFieldCard()" aria-label="Cerrar la tarjeta de campo">✕</button>'
-        '<div><strong>Tarjeta de campo</strong><small>Tu progreso se guarda en este dispositivo</small></div>'
+        '<div><strong>Tarjeta de campo</strong><small>Tu avance se guarda aquí</small></div>'
         '<a href="field_card.html">Abrir sola</a></div>\n'
         f'    <div class="fc-modal-scroll">{fragment}</div>\n'
         '  </div>\n</div>\n<!-- FIELD CARD INTEGRATED END -->'

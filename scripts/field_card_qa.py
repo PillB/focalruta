@@ -114,9 +114,11 @@ def readability(page, label: str, root: str = "#field-card-app") -> None:
 # comparison of 21 Nov 2026 saw «LUZ» and «CON QUIÉN» touching the text above them: the
 # card's reset `.fc-app :is(…,fieldset){margin:0}` outranked `.fc-group{margin-top:14px}`.
 # Z10: from 375 px the label sits beside its choices; the gap to them is then the one across.
+# A heading hidden for all but screen readers (a 1 px box) is not the text above.
 GROUP_GAPS = """(root)=>[...document.querySelectorAll(root+' .fc-group')].filter(g=>g.offsetParent).map(g=>{
 const lg=g.querySelector('legend'),op=g.querySelector('.fc-options');let prev=g.previousElementSibling;
-while(prev&&!prev.offsetParent)prev=prev.previousElementSibling;
+const seen=e=>e.offsetParent&&e.getBoundingClientRect().height>1;
+while(prev&&!seen(prev))prev=prev.previousElementSibling;
 const L=lg.getBoundingClientRect(),O=op.getBoundingClientRect(),P=prev?prev.getBoundingClientRect():{bottom:-Infinity};
 const beside=O.top<L.bottom-1;
 return {legend:lg.textContent.trim(),beside,above:Math.round(L.top-P.bottom),below:Math.round(beside?O.left-L.right:O.top-L.bottom)}})"""
@@ -155,6 +157,54 @@ return Math.round(100*i.getBoundingClientRect().width/h.getBoundingClientRect().
 def instructions_use_the_column(page, label: str, root: str = "#field-card-app") -> None:
     share = page.evaluate(INTRO_SHARE, root)
     check(f"{label}: the shot list's instructions use the column's width", share >= 90, f"{share} % of the column")
+
+
+# Z10: in the field the card is opened to shoot. On a portrait screen 390 px wide or wider, the
+# chosen plan's first shot, its name and its exposure, shows on the first screen above the section
+# bar, on the card's page and in the home page's dialog. Three of four blind raters of 21 Nov 2026
+# saw a phone's first screen spent on date and screen controls, settings and the access note.
+# Smaller phones (320 × 640, 360 × 740) still start the list below, after the light and the choices.
+FIRST_SCREEN = """(root)=>{const app=document.querySelector(root),bar=app.querySelector('.fc-tabs').getBoundingClientRect();
+const slot=[...app.querySelectorAll('.fc-slot')].find(e=>e.checkVisibility());if(!slot)return null;
+const shot=slot.closest('.fc-shot'),floor=bar.top>innerHeight/2?bar.top:innerHeight;
+return {floor:Math.round(floor),name:Math.round(shot.querySelector('.fc-name').getBoundingClientRect().bottom),
+exposure:Math.round(slot.querySelector('.fc-v-exposure').getBoundingClientRect().bottom)}}"""
+SHOWN = "(root)=>[...document.querySelectorAll(root+' .fc-slot')].some(e=>e.checkVisibility())"
+FIRST_SCREEN_SIZES = tuple((w, h) for w, h in qa_matrix.REQUIRED_VIEWPORTS if 390 <= w < h)
+
+
+def first_screen(browser, base: str, size: tuple, where: str) -> dict:
+    """Where the first shot is, opened with each plan and light the card remembers from earlier that day."""
+    context = browser.new_context(viewport={"width": size[0], "height": size[1]}, is_mobile=size[0] < 900, has_touch=True)
+    page = context.new_page()
+    root = "#field-card-modal #field-card-app" if where == "dialog" else "#field-card-app"
+    seen = {}
+    for plan in DATA["plans"]:
+        for slot in ("day", "afternoon", "night"):
+            page.goto(base + ("field_card.html" if where == "page" else "index.html"), wait_until="load")
+            if where == "dialog":
+                page.evaluate("openFieldCard()")
+            page.wait_for_function(SHOWN, arg=root)
+            pick(page, "fc-plan", plan["id"], root)
+            pick(page, "fc-slot", slot, root)
+            page.reload(wait_until="load")
+            if where == "dialog":
+                page.evaluate("openFieldCard()")
+            page.wait_for_function(SHOWN, arg=root)
+            seen[f"{plan['id']} {slot}"] = page.evaluate(FIRST_SCREEN, root)
+    context.close()
+    return seen
+
+
+def first_shot_on_first_screen(browser, base: str) -> None:
+    below = {}
+    for size in FIRST_SCREEN_SIZES:
+        for where in ("page", "dialog"):
+            for plan, seen in first_screen(browser, base, size, where).items():
+                if not seen or seen["exposure"] > seen["floor"]:
+                    below[f"{where} {size[0]}x{size[1]} {plan}"] = seen
+    check("portrait screens 390 px wide and wider: the first shot's name and exposure show on the first screen, page and dialog",
+          not below, below)
 
 
 # Z11: the access note reads as one line, a summary written for the plan, that opens to the whole
@@ -896,7 +946,7 @@ def main() -> int:
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"], **qa_matrix.browser_options())
-        for step in (phone, nothing_cut_in_any_plan, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
+        for step in (phone, first_shot_on_first_screen, nothing_cut_in_any_plan, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
                      shots_with_plans, home_dialog_focus_after_resize, damaged_memory, your_gear,
                      overflow, axe_states):
             guarded(step, browser, base)
