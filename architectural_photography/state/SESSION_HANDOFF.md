@@ -4109,3 +4109,11 @@ del cierre, no entre cada intento; lo dejo dicho:
 
 Los seis informes de navegador se generaron sobre 43ce424 sin cambios locales (no «+dirty»). Evidencia
 en `/mnt/project-files/qa/predeploy_redteam/` y su `RED_TEAM.md` (sección «Round 22»).
+
+**Ajuste tras el control de calidad de ba32c42.** Un control de calidad independiente no halló
+defectos y señaló que el resumen del plan F («foto sin permiso; lobbies privados») perdía
+«personal», cuando la nota limita la exención a la foto personal y la producción comercial pide
+permiso. El del plan C («la vereda no lo pide») tenía el mismo exceso. afd9771 los cambia por
+«foto personal libre; lobbies privados» y «casa con permiso; vereda pública»; ambos caben en una
+línea a 390 px con DejaVu Sans (219 y 234 de 266 px). Las seis suites pasaron de nuevo sobre
+afd9771 sin cambios locales (82, 37, 94, 80, 796 y 138 comprobaciones; salida 0 en todas).
