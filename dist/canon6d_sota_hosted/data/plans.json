@@ -300,6 +300,7 @@
       "distance_from_home": "Acceso local; verifica tu ruta antes de salir",
       "best_window": "Mañana del amanecer a las 08:00 (luz dorada ≈30 min tras salir el sol; de junio a octubre suele amanecer gris y la tarde es más fiable) · Tarde 17:00–18:30",
       "access": "Parque público de San Isidro. La foto personal no pide permiso: sólo las producciones comerciales necesitan uno de la Municipalidad de San Isidro (lo aclaró su gerencia de fiscalización en 2015). Respeta los olivos y no cierres senderos. Revisado el 28 de octubre de 2026.",
+      "access_gist": "la foto personal no pide permiso",
       "why": "Olivares centenarios, senderos rectos, capas naturales de follaje, faroles coloniales. Permite mucha PDC con capas, poca PDC para aislar, barrido con perros o ciclistas y larga exposición con faroles al anochecer.",
       "palette": [
         "#3b5d3b",
@@ -325,7 +326,7 @@
           "camera_height_m": 1.55,
           "pose": "Retrato 3/4, cuerpo girado 45°, cabeza hacia la cámara",
           "scene_notes": "Sendero central de olivos, sujeto a 4 m, hileras de olivos que convergen al fondo. Sujeto en tercio izquierdo del encuadre.",
-          "reasoning": "El 35 mm en formato completo da un campo horizontal de 54°, suficiente para incluir 2–3 hileras de olivos como capas. A f/11 la hiperfocal es ≈3.7 m; enfocando al sujeto a 4 m (algo más allá de ella) queda nítido desde ≈1.9 m hasta el infinito en una copia normal (círculo de confusión de 0.030 mm), así que el fondo a 12 m también se lee. Al 100 % en la pantalla, que es dos veces más exigente, el fondo lejano se verá apenas blando: es lo esperado. Eso es exactamente lo que pide 'mucha PDC'.",
+          "reasoning": "El 35 mm en formato completo da un campo horizontal de 54°, suficiente para incluir 2–3 hileras de olivos como capas. A f/11 la hiperfocal es ≈3.7 m; enfocando al sujeto a 4 m (algo más allá de ella) queda nítido desde ≈1.9 m hasta el infinito en una copia normal (círculo de confusión de 0.030 mm), así que el fondo a 12 m también se lee. Al 100 % en la pantalla, que es dos veces más exigente, el fondo lejano se verá apenas blando: es lo esperado. Eso es exactamente lo que pide 'mucha PDC'.",
           "dos": [
             "Dispara en modo Av con f/11, enfoque al sujeto, deja que la cámara elija velocidad",
             "A pulso aguanta hasta 1/60 s con una persona: el estabilizador del 35 mm sujeta la cámara, no al sujeto; más lento, apóyate o usa trípode",
@@ -389,7 +390,7 @@
           "camera_height_m": 1.65,
           "pose": "De pie, brazos cruzados, hombros abiertos, mirada directa",
           "scene_notes": "Paseo peatonal entre dos hileras de palmeras/olivos. Sujeto en el centro exacto, ejes bilaterales a izquierda y derecha.",
-          "reasoning": "La simetría exige que el sujeto esté en el centro óptico y la cámara perfectamente nivelada (usa el nivel electrónico de la 6D). El zoom a 35 mm y f/8 rinde algo menos que el fijo, pero sobra para web e impresión mediana. A 6 m el encuadre horizontal mide ≈4.1 m de alto, así que una persona de pie ocupa ≈40 % de la altura.",
+          "reasoning": "La simetría exige que el sujeto esté en el centro óptico y la cámara perfectamente nivelada (usa el nivel electrónico de la 6D). El zoom a 35 mm y f/8 rinde algo menos que el fijo, pero sobra para web e impresión mediana. A 6 m el encuadre horizontal mide ≈4.1 m de alto, así que una persona de pie ocupa ≈40 % de la altura.",
           "dos": [
             "Verifica simetría con la rejilla de pantalla del 6D",
             "Usa nivel electrónico o de zapata",
@@ -486,7 +487,7 @@
               "shutter": "1/160",
               "iso": 2000,
               "scene": "iluminado_focos",
-              "notes": "Noche: retrato junto a un farol. Dispara en RAW y mide un balance personalizado con una tarjeta gris bajo ese farol: el sodio (naranja) ronda los 2100 K y nunca queda neutro del todo; el LED blanco, 3000–4000 K. A 1/160 s el 85 mm pasa la revisión al 100 %."
+              "notes": "Noche: retrato junto a un farol. Dispara en RAW y mide un balance personalizado con una tarjeta gris bajo ese farol: el sodio (naranja) ronda los 2100 K y nunca queda neutro del todo; el LED blanco, 3000–4000 K. A 1/160 s el 85 mm pasa la revisión al 100 %."
             }
           },
           "subjects": {
@@ -717,7 +718,7 @@
           "camera_height_m": 1.8,
           "pose": "Riendo, cabeza ligeramente atrás, mano cerca de la boca",
           "scene_notes": "Sujeto semi-quieto en arco de olivos (enmarcado natural). 2 s de exposición: partes quietas (troncos, pies) nítidas, partes en movimiento (cabeza riendo, manos) fantasma.",
-          "reasoning": "Una exposición de unos 2 s con la luz ambiente del parque. El sujeto debe permanecer ~80 % quieto y mover sólo cabeza y manos. El arco de olivos enmarca y estabiliza la imagen. Un picado ligero da superioridad al espectador y muestra el suelo con hojas.",
+          "reasoning": "Una exposición de unos 2 s con la luz ambiente del parque. El sujeto debe permanecer ~80 % quieto y mover sólo cabeza y manos. El arco de olivos enmarca y estabiliza la imagen. Un picado ligero da superioridad al espectador y muestra el suelo con hojas.",
           "dos": [
             "Usa trípode IMPRESCINDIBLE o superficie estable",
             "Pide al sujeto: 'quédate quieto, mueve solo la cabeza al reír'",
@@ -973,6 +974,7 @@
       "location": "Malecón Cisneros / Parque del Amor, Miraflores",
       "distance_from_home": "Acceso urbano; verifica tráfico y transporte",
       "access": "Malecón público de Miraflores: no encontramos una norma que pida permiso para la foto personal. Desde 2023 la municipalidad pide autorización previa para reuniones de más de 15 personas o con mesas, inflables o música; para una sesión comercial, consúltale antes. El malecón corre sobre los acantilados de la Costa Verde: no pases la baranda. Revisado el 28 de octubre de 2026.",
+      "access_gist": "foto personal sin permiso conocido",
       "best_window": "Tarde 16:30–18:30 (hora dorada + atardecer sobre el Pacífico) · Noche 19:00–21:00",
       "why": "Horizonte abierto del Pacífico, faroles del malecón, parapentes en movimiento. El ocaso va de ≈246° en diciembre a ≈294° en junio (según NOAA): de mediados de septiembre a marzo el sol se hunde en el mar, pero de abril a comienzos de septiembre cae tras la isla San Lorenzo o La Punta, hasta unos 5 minutos antes de la hora oficial y sin tocar el agua. Ideal para larga exposición del mar, barrido de parapentes, contrapicados contra el cielo, minimalismo con horizonte.",
       "palette": [
@@ -999,7 +1001,7 @@
           "camera_height_m": 1.65,
           "pose": "Recargado en muro, un pie apoyado, relajado",
           "scene_notes": "Sujeto recargado en baranda del malecón. Capas: 1) baranda (primer plano), 2) sujeto (plano medio), 3) paseantes y parapentes (plano lejano), 4) mar y horizonte (fondo), 5) cielo.",
-          "reasoning": "El 35 mm a 5 m cubre todos los planos. A f/11 la hiperfocal es ≈3.7 m; enfocando a 5 m queda nítido desde ≈2.1 m hasta el infinito en una copia normal; al 100 % el horizonte se verá apenas blando. Las capas se construyen con profundidad real: la baranda ocupa el sexto inferior, el sujeto un tercio y el horizonte va en el tercio superior.",
+          "reasoning": "El 35 mm a 5 m cubre todos los planos. A f/11 la hiperfocal es ≈3.7 m; enfocando a 5 m queda nítido desde ≈2.1 m hasta el infinito en una copia normal; al 100 % el horizonte se verá apenas blando. Las capas se construyen con profundidad real: la baranda ocupa el sexto inferior, el sujeto un tercio y el horizonte va en el tercio superior.",
           "dos": [
             "Encuadra la baranda como diagonal en primer plano",
             "Pon el horizonte en el tercio superior (no al centro)",
@@ -1069,7 +1071,7 @@
           "camera_height_m": 1.7,
           "pose": "Caminando hacia la cámara, paso natural, mirada al frente",
           "scene_notes": "Sujeto caminando por la ciclovía del malecón. Mucho espacio a la izquierda (mar y cielo). Sujeto pequeño, horizonte en tercio inferior.",
-          "reasoning": "El zoom a 35 mm (algo menos nítido que el fijo) a f/8 da profundidad de campo suficiente. A 8 m el encuadre mide ≈5.5 m de alto, así que el sujeto ocupa ≈1/3 de la altura. Espacio negativo: 60 % de cielo y mar a la izquierda, sujeto como punto focal mínimo.",
+          "reasoning": "El zoom a 35 mm (algo menos nítido que el fijo) a f/8 da profundidad de campo suficiente. A 8 m el encuadre mide ≈5.5 m de alto, así que el sujeto ocupa ≈1/3 de la altura. Espacio negativo: 60 % de cielo y mar a la izquierda, sujeto como punto focal mínimo.",
           "dos": [
             "Espera un momento sin peatones cruzando",
             "Mantén el horizonte perfectamente horizontal",
@@ -1699,6 +1701,7 @@
       "location": "Interior controlado + exteriores públicos seguros de San Isidro",
       "distance_from_home": "Sesión local; elige una ruta pública y segura",
       "access": "Interior: tu casa o una con permiso de quien vive ahí. Calle: vereda pública de San Isidro, donde la foto personal no pide permiso: sólo la producción comercial, según dijo la municipalidad en 2015 a propósito de El Olivar; con trípode no cortes el paso ni pises la calzada. Revisado el 28 de octubre de 2026.",
+      "access_gist": "casa con permiso; vereda pública",
       "best_window": "Noche 19:30–22:30 · Después de las 18:00 en invierno (La Garúa)",
       "why": "Un interior controlado ofrece dominio de luz y oscuridad para pintura con luz, fantasma y efecto zoom. Una calle pública segura con faroles y tránsito visible permite practicar barrido y trazas sin revelar una ubicación residencial.",
       "palette": [
@@ -2381,6 +2384,7 @@
       "location": "Plaza San Martín, Jirón de la Unión, Plaza Mayor (Centro de Lima)",
       "distance_from_home": "Salida urbana; planifica transporte y retorno nocturno",
       "access": "Centro Histórico, Patrimonio Mundial: una sesión organizada o una filmación se solicita por escrito a la Municipalidad de Lima a través de PROLIMA (PROMPERÚ, Film in Peru); para la foto personal en la calle no encontramos un trámite. La Plaza Mayor ha estado enrejada a ratos desde 2021 (aún en febrero de 2025, con fotos sólo desde las esquinas): si la encuentras cerrada, haz D05 y D09 en la Plaza San Martín. Revisado el 28 de octubre de 2026.",
+      "access_gist": "sesión organizada: pídela a PROLIMA",
       "best_window": "Mañana desde que sale el sol hasta las 09:00 (menos gente; la luz dorada dura ≈30 min) · Tarde 16:00–18:00",
       "why": "Arquitectura colonial-republicana simétrica, arcos de la Plaza San Martín, jirón peatonal con perspectiva forzada, palomas en Plaza Mayor. Perfecto para simetría arquitectónica, enmarcado con arcos, perspectiva con líneas convergentes, barridos de transeúntes.",
       "palette": [
@@ -2407,7 +2411,7 @@
           "camera_height_m": 1.65,
           "pose": "Caminando hacia la cámara, paso natural, mirada al frente",
           "scene_notes": "Jirón de la Unión peatonal. Cámara en eje central de la calle. Balcones coloniales a ambos lados convergen al fondo (cúpula de la Catedral visible).",
-          "reasoning": "El 35 mm en formato completo abarca la calle. A f/11, enfocando al sujeto a 5 m, queda nítido desde ≈2.1 m hasta el infinito en una copia normal; al 100 % las cornisas del fondo se verán apenas blandas. La perspectiva de un punto (cámara en el eje) hace converger balcones, cornisas y banderas hacia el fondo. El sujeto caminando da escala.",
+          "reasoning": "El 35 mm en formato completo abarca la calle. A f/11, enfocando al sujeto a 5 m, queda nítido desde ≈2.1 m hasta el infinito en una copia normal; al 100 % las cornisas del fondo se verán apenas blandas. La perspectiva de un punto (cámara en el eje) hace converger balcones, cornisas y banderas hacia el fondo. El sujeto caminando da escala.",
           "dos": [
             "Encuadra PERFECTAMENTE en el eje central de la calle",
             "Espera un momento sin demasiada gente (temprano)",
@@ -3106,6 +3110,7 @@
       "location": "Interior controlado + ventana o retiro privado seguro",
       "distance_from_home": "Sin ubicación fija; usa un espacio con permiso",
       "access": "Tu casa o un espacio con permiso de quien lo administra; en un edificio, pregunta antes por pasillos y escaleras comunes. Revisado el 28 de octubre de 2026.",
+      "access_gist": "tu casa o un espacio con permiso",
       "best_window": "Cualquier hora · ideal con garúa, poco tiempo o para repetir pruebas A/B",
       "why": "Plan a prueba de clima: pasillos, puertas, escaleras y ventanas permiten controlar geometría, seguridad y repetición. Es el mejor laboratorio para aprender qué cambia cuando mueves UNA sola variable.",
       "palette": [
@@ -3770,6 +3775,7 @@
       "location": "Parque Combate de Abtao + ejes peatonales/arquitectura del distrito financiero de San Isidro",
       "distance_from_home": "Ruta urbana pública; define el punto de partida de forma privada",
       "access": "Parque Combate de Abtao y veredas públicas de San Isidro: la foto personal no pide permiso: sólo la producción comercial, según dijo la municipalidad en 2015 a propósito de El Olivar. Las plazas y lobbies de los edificios son privados: si seguridad te pide no usar trípode, dispara desde la vereda. Revisado el 28 de octubre de 2026.",
+      "access_gist": "foto personal libre; lobbies privados",
       "best_window": "16:15–19:30 · arquitectura con luz lateral → hora azul → trazas",
       "why": "Arquitectura corporativa, líneas geométricas, parque y tráfico en una sola ruta cercana, perfecta para simetría, contrapicado, barrido y larga exposición.",
       "palette": [
