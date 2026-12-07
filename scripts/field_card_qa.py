@@ -218,11 +218,18 @@ def thumb_zone(page, label: str) -> None:
     page.evaluate("window.scrollTo(0, 0)")
 
 
+def open_options(page, root: str = "#field-card-app") -> None:
+    """Z10: the date, the screens and the calendar wait behind the «Opciones» row."""
+    if not page.locator(f"{root} .fc-opts").evaluate("d => d.open"):
+        page.locator(f"{root} .fc-opts summary").click()
+
+
 def memory(page, label: str) -> None:
     """Save and reload: plan, light, ticks and the night screen survive."""
     pick(page, "fc-plan", "plan_c")
     pick(page, "fc-slot", "night")
     page.locator(".fc-slot[data-plan=plan_c][data-slot=night] .fc-check-wrap").first.click()
+    open_options(page)
     page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
     page.reload(wait_until="load")
     kept = [page.evaluate(CHOSEN, "fc-plan"), page.evaluate(CHOSEN, "fc-slot"),
@@ -234,6 +241,7 @@ def memory(page, label: str) -> None:
     page.locator("#fc-reset").click()
     page.locator("#fc-reset").click()
     check(f"{label}: reset clears this list after a second tap", page.locator("#fc-count").inner_text() == "0/10")
+    open_options(page)
     page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
 
 
@@ -271,6 +279,7 @@ def nothing_cut_in_any_plan(browser, base: str) -> None:
         for plan in DATA["plans"]:
             pick(page, "fc-plan", plan["id"])
             cut[f"{width} {plan['id']}"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
+        open_options(page)
         page.locator(f".fc-plan-name[data-plan={DATA['plans'][-1]['id']}] .fc-access summary").click()
         cut[f"{width} opened"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
         context.close()
@@ -317,6 +326,7 @@ def calendar_file(browser, base: str) -> None:
     page.goto(base + "field_card.html", wait_until="load")
     pick(page, "fc-plan", "plan_b")
     pick(page, "fc-slot", "afternoon")
+    open_options(page)
     page.fill("#fc-date", "2026-11-24")
     page.dispatch_event("#fc-date", "change")
     with page.expect_download() as caught:
@@ -344,7 +354,7 @@ FIRST_PAINT_HOURS = {"day": "2026-11-02T10:00:00-05:00", "night": "2026-11-02T22
 FIRST_PAINT_WIDTHS = (320, 359, 360, 390, 412, 480)  # px: the room for that line changes at 360 and 480
 # The header's parts, each part of the shots' panel and its first shot shown: where each starts and
 # how tall it is, and the screen's height.
-LAYOUT = """() => { const parts = [...['#fc-now', '.fc-sun-slots', '.fc-tools', '.fc-panel-shots'].map(s => [s, document.querySelector(s)]),
+LAYOUT = """() => { const parts = [...['#fc-now', '.fc-sun-slots', '.fc-opts', '.fc-panel-shots'].map(s => [s, document.querySelector(s)]),
     ...[...document.querySelectorAll('.fc-panel-shots > *')].map((e, i) => [`.fc-panel-shots > :nth-child(${i + 1})`, e]),
     ['first shot shown', [...document.querySelectorAll('.fc-shot')].find(e => e.checkVisibility())]];
   return {height: innerHeight, parts: Object.fromEntries(parts.filter(([, e]) => e && e.checkVisibility()).map(([s, e]) => {
@@ -401,6 +411,7 @@ def without_javascript(browser, base: str) -> None:
     context = browser.new_context(java_script_enabled=False, **PHONE)
     page = context.new_page()
     page.goto(base + "field_card.html", wait_until="load")
+    open_options(page)
     check("no JavaScript: no calendar button that could not work", not page.locator("#fc-ics").is_visible())
     focus_clears_the_bar(page, "no JavaScript")
     access_folds(page, "no JavaScript")
@@ -664,6 +675,7 @@ def axe_states(browser, base: str) -> None:
         page = context.new_page()
         page.goto(base + "field_card.html", wait_until="load")
         if night:
+            open_options(page)
             page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
         page.add_script_tag(content=source)
         found = page.evaluate(run)

@@ -330,7 +330,9 @@ def home_card_looks_like_the_card(browser):
             own.goto((ROOT / card).as_uri(), wait_until="load", timeout=60000)
             embedded = card_in_its_dialog(context, home)
             if palette == "night":
+                own.locator(".fc-opts summary").click()  # Z10: the night screen waits behind «Opciones»
                 own.locator("#fc-night").check()
+                embedded.locator("#field-card-modal .fc-opts summary").click()
                 embedded.locator("#field-card-modal #fc-night").check()
             differences = css_audit.card_differences(own.evaluate(css_audit.CARD_LOOK, ".fc-app"),
                                                      embedded.evaluate(css_audit.CARD_LOOK, "#field-card-modal .fc-app"))

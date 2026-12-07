@@ -358,10 +358,15 @@ def sun_strip() -> str:
         f'<ul class="fc-sun-slots">{chips_html}</ul>'
         '<p id="fc-now" class="fc-now" aria-live="polite"><span class="fc-nojs">Con JavaScript verás la hora de cada luz para hoy. '
         'Día: del amanecer a una hora antes de la puesta. Tarde: la última hora de sol y la hora azul. Noche: desde que termina la hora azul.</span></p>'
+        # Z10: the date, the screens and the calendar are set once per outing, so they wait behind one row
+        # and the first screen goes to the light, the choices and the first shot. The row names only
+        # what works here: the date needs the script, the calendar file a Blob URL.
+        '<details class="fc-opts"><summary>Opciones<span class="fc-opts-list"><span class="fc-o-date"> · fecha</span> · pantalla'
+        '<span class="fc-o-ics"> · calendario</span></span></summary>'
         '<div class="fc-tools"><label class="fc-date">Otro día <input id="fc-date" type="date"></label>'
         '<label class="fc-toggle"><input id="fc-night" type="checkbox"> Pantalla de noche</label>'
         '<label class="fc-toggle fc-wake"><input id="fc-awake" type="checkbox"> No apagar la pantalla</label>'
-        '<button type="button" id="fc-ics" class="fc-toggle fc-ics"><span aria-hidden="true">📅</span> Añadir al calendario</button></div></section>'
+        '<button type="button" id="fc-ics" class="fc-toggle fc-ics"><span aria-hidden="true">📅</span> Añadir al calendario</button></div></details></section>'
     )
 
 
