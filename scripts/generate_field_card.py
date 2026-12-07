@@ -365,12 +365,22 @@ def sun_strip() -> str:
     )
 
 
+# Z11: the access note reads as one line, a short summary written for each plan, and opens to the
+# whole note. Three of four blind raters of 21 Nov 2026 saw a phone's first screen spent on settings
+# and this note; it matters once per place, the shots every time. A <details> opens without
+# JavaScript. The summary is written, not cut: V18 allows no text cut with an ellipsis.
+def access_note(plan: dict) -> str:
+    return (f'<details class="fc-access"><summary><span class="fc-access-k">Acceso:</span> '
+            f'<span class="fc-access-gist">{esc(plan["access_gist"])}</span></summary>'
+            f'<p>{esc(plan["access"])}</p></details>')
+
+
 def controls() -> str:
     plans = DATA["plans"]
     plan_options = [(p["id"], f'<b>{plan_letter(p)}</b>', p["name"]) for p in plans]
-    names = "".join(f'<p class="fc-plan-name" data-plan="{p["id"]}" data-name="Plan {plan_letter(p)} · {esc(p["name"])}" '
-                    f'data-location="{esc(p["location"])}"><b>Plan {plan_letter(p)}</b> · {esc(p["name"])}<br><small>{esc(p["location"])}</small>'
-                    f'<br><small>Acceso: {esc(p["access"])}</small></p>' for p in plans)
+    names = "".join(f'<div class="fc-plan-name" data-plan="{p["id"]}" data-name="Plan {plan_letter(p)} · {esc(p["name"])}" '
+                    f'data-location="{esc(p["location"])}"><p><b>Plan {plan_letter(p)}</b> · {esc(p["name"])}<br><small>{esc(p["location"])}</small></p>'
+                    f'{access_note(p)}</div>' for p in plans)
     slot_options = [(slot, f'<span aria-hidden="true">{icon}</span> {name}', "") for slot, name, icon in SLOTS]
     subject_options = [(key, name, "") for key, name in SUBJECTS]
     return (radio_group("fc-plan", "Plan", plan_options, "fc-plans") + names +

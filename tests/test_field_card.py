@@ -299,3 +299,18 @@ def test_v09_memory_keeps_only_what_the_card_writes():
     assert out[0] == kept
     assert out[1] == {"plan": 'plan_c"]', "done": {}}  # a string survives as a string; the card compares it, never parses it
     assert out[2:] == [{"done": {}}] * 5
+
+
+def test_z11_each_plan_has_a_short_access_summary_and_the_card_keeps_the_whole_note():
+    """Z11: the folded access line is a summary written for the plan, short enough for one line on a
+    390 px phone (the browser check measures it), and opening it shows the plan's whole note."""
+    plans = json.loads((ROOT / "data" / "plans.json").read_text(encoding="utf-8"))["plans"]
+    page = CARD.read_text(encoding="utf-8")
+    for plan in plans:
+        gist = plan.get("access_gist", "")
+        assert 0 < len(gist) <= 40, (plan["id"], gist)
+        block = re.search(rf'data-plan="{plan["id"]}"[^>]*>.*?<details class="fc-access">(.*?)</details>', page, re.S)
+        assert block, plan["id"]
+        summary, _, rest = block.group(1).partition("</summary>")
+        assert html_text.unescape(re.sub(r"<[^>]+>", "", summary)).split() == ["Acceso:", *gist.split()], plan["id"]
+        assert html_text.unescape(re.sub(r"<[^>]+>", "", rest)).split() == plan["access"].split(), plan["id"]

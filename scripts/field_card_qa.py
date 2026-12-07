@@ -155,6 +155,42 @@ def instructions_use_the_column(page, label: str, root: str = "#field-card-app")
     check(f"{label}: the shot list's instructions use the column's width", share >= 90, f"{share} % of the column")
 
 
+# Z11: the access note reads as one line, a summary written for the plan, that opens to the whole
+# note, with or without JavaScript; nothing is cut (V18) and nothing is lost: opened, the note is
+# the plan's in data/plans.json. A box and its text start up to 2 px apart; a new line starts a
+# whole line (17 px) lower, so tops more than 8 px apart are counted as lines.
+ACCESS = """(root)=>{const info=[...document.querySelectorAll(root+' .fc-plan-name')].find(e=>e.checkVisibility());
+const d=info&&[...info.querySelectorAll('details')].find(e=>/Acceso/.test(e.textContent));if(!d)return null;
+const s=d.querySelector('summary'),g=s.querySelector('.fc-access-gist'),r=document.createRange();r.selectNodeContents(s);
+const tops=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top).sort((a,b)=>a-b);
+let lines=0,line=-1e9;for(const t of tops)if(t-line>8){lines++;line=t}
+const note=[...d.children].filter(e=>e!==s&&e.checkVisibility()).map(e=>e.innerText).join(' ');
+return {open:d.open,lines,cut:!g||g.scrollWidth>g.clientWidth+1,summary:s.innerText.replace(/\\s+/g,' ').trim(),note:note.replace(/\\s+/g,' ').trim()}}"""
+
+
+def access_wrong(plan: dict, closed, opened) -> bool:
+    if not closed or closed["open"] or closed["lines"] != 1 or closed["cut"] or closed["note"]:
+        return True
+    return not opened["open"] or opened["note"] != " ".join(plan["access"].split()) or not opened["summary"].startswith("Acceso: " + plan["access_gist"])
+
+
+def access_folds(page, label: str, root: str = "#field-card-app") -> None:
+    wrong = {}
+    for plan in DATA["plans"]:
+        pick(page, "fc-plan", plan["id"], root)
+        summary = page.locator(f"{root} .fc-plan-name[data-plan={plan['id']}] details summary")
+        closed = page.evaluate(ACCESS, root)
+        if closed:
+            summary.click()
+        opened = page.evaluate(ACCESS, root)
+        if access_wrong(plan, closed, opened):
+            wrong[plan["id"]] = {"closed": closed and {**closed, "note": closed["note"][:40]}, "opened": opened and {**opened, "note": opened["note"][:40]}}
+        if opened and opened["open"]:
+            summary.click()
+    pick(page, "fc-plan", DATA["plans"][0]["id"], root)
+    check(f"{label}: each plan's access note is one line that opens to the whole note", not wrong, wrong)
+
+
 def switching(page, label: str, root: str = "#field-card-app") -> None:
     """V02/V05: plan and light switch to that plan's exact settings."""
     pick(page, "fc-plan", "plan_c", root)
@@ -222,6 +258,24 @@ def keyboard(page, label: str) -> None:
     check(f"{label}: arrow keys move between plans with a visible focus ring",
           page.evaluate(CHOSEN, "fc-plan") == "plan_b" and outline[0] != "none" and outline[1] >= 2, outline)
     pick(page, "fc-plan", "plan_a")
+
+
+# V18 for every plan, not only the one the card opens with: the release suite checks the card as
+# it opens, so a later plan's access line, or a control shown only after a tap, would escape it.
+def nothing_cut_in_any_plan(browser, base: str) -> None:
+    cut = {}
+    for width in (320, 390):
+        context = browser.new_context(viewport={"width": width, "height": 800}, is_mobile=True, has_touch=True)
+        page = context.new_page()
+        page.goto(base + "field_card.html", wait_until="load")
+        for plan in DATA["plans"]:
+            pick(page, "fc-plan", plan["id"])
+            cut[f"{width} {plan['id']}"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
+        page.locator(f".fc-plan-name[data-plan={DATA['plans'][-1]['id']}] .fc-access summary").click()
+        cut[f"{width} opened"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
+        context.close()
+    cut = {key: found for key, found in cut.items() if found}
+    check("320 and 390 px: no text of the card is cut or runs off the screen, in any plan, opened or closed", not cut, cut)
 
 
 def overflow(browser, base: str) -> None:
@@ -349,6 +403,7 @@ def without_javascript(browser, base: str) -> None:
     page.goto(base + "field_card.html", wait_until="load")
     check("no JavaScript: no calendar button that could not work", not page.locator("#fc-ics").is_visible())
     focus_clears_the_bar(page, "no JavaScript")
+    access_folds(page, "no JavaScript")
     switching(page, "no JavaScript")
     readability(page, "no JavaScript")
     context.close()
@@ -378,6 +433,7 @@ def in_home_dialog(browser, base: str) -> None:
     focus_clears_the_bar(page, "home page dialog", root)
     labels_sit_with_their_groups(page, "home page dialog", root)
     instructions_use_the_column(page, "home page dialog", root)
+    access_folds(page, "home page dialog", root)
     switching(page, "home page dialog", root)
     page.keyboard.press("Escape")
     check("home page dialog closes with Escape, without errors", not page.locator("#field-card-modal").is_visible() and not errors, errors)
@@ -792,6 +848,7 @@ def phone(browser, base: str) -> None:
     labels_sit_with_their_groups(page, "phone")
     focus_clears_the_bar(page, "phone")
     instructions_use_the_column(page, "phone")
+    access_folds(page, "phone")
     switching(page, "phone")
     thumb_zone(page, "phone")
     memory(page, "phone")
@@ -825,7 +882,7 @@ def main() -> int:
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"], **qa_matrix.browser_options())
-        for step in (phone, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
+        for step in (phone, nothing_cut_in_any_plan, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
                      shots_with_plans, home_dialog_focus_after_resize, damaged_memory, your_gear,
                      overflow, axe_states):
             guarded(step, browser, base)
