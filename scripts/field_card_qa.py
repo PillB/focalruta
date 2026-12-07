@@ -113,16 +113,18 @@ def readability(page, label: str, root: str = "#field-card-app") -> None:
 # at least twice as far from what is above it as from its own choices (proximity). The blind
 # comparison of 21 Nov 2026 saw «LUZ» and «CON QUIÉN» touching the text above them: the
 # card's reset `.fc-app :is(…,fieldset){margin:0}` outranked `.fc-group{margin-top:14px}`.
+# Z10: from 375 px the label sits beside its choices; the gap to them is then the one across.
 GROUP_GAPS = """(root)=>[...document.querySelectorAll(root+' .fc-group')].filter(g=>g.offsetParent).map(g=>{
 const lg=g.querySelector('legend'),op=g.querySelector('.fc-options');let prev=g.previousElementSibling;
 while(prev&&!prev.offsetParent)prev=prev.previousElementSibling;
 const L=lg.getBoundingClientRect(),O=op.getBoundingClientRect(),P=prev?prev.getBoundingClientRect():{bottom:-Infinity};
-return {legend:lg.textContent.trim(),above:Math.round(L.top-P.bottom),below:Math.round(O.top-L.bottom)}})"""
+const beside=O.top<L.bottom-1;
+return {legend:lg.textContent.trim(),beside,above:Math.round(L.top-P.bottom),below:Math.round(beside?O.left-L.right:O.top-L.bottom)}})"""
 
 
 def labels_sit_with_their_groups(page, label: str, root: str = "#field-card-app") -> None:
     gaps = page.evaluate(GROUP_GAPS, root)
-    apart = [g for g in gaps if g["above"] < 2 * g["below"]]
+    apart = [g for g in gaps if g["below"] < 0 or g["above"] < 2 * g["below"]]
     check(f"{label}: each group's label sits with its choices, not with the text above", len(gaps) == 3 and not apart, gaps)
 
 

@@ -231,7 +231,8 @@ html:not(.fc-js) .fc-o-date,html:not(.fc-can-ics) .fc-o-ics{display:none}
 
 .fc-panel{display:none;margin-top:16px}.fc-panel>h2{font-size:21px;line-height:1.2;font-weight:800}
 .fc-intro{margin-top:4px;font-size:15px;color:var(--fc-muted)}
-.fc-app .fc-group{border:0;padding:0;margin-top:14px;min-width:0}.fc-group legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc-muted)}
+.fc-app .fc-group{border:0;padding:0;margin-top:14px;min-width:0}
+@media(min-width:375px){.fc-app .fc-group{display:flex;align-items:center;gap:8px;margin-top:12px}.fc-app .fc-group legend{float:left;flex:0 0 3.6rem;margin:0}.fc-group .fc-options{flex:1;min-width:0}.fc-app .fc-subjects{margin-top:14px}}.fc-group legend{padding:0;margin-bottom:6px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--fc-muted)}
 .fc-options{display:grid;gap:6px}.fc-plans .fc-options{grid-template-columns:repeat(6,minmax(0,1fr))}.fc-slots .fc-options{grid-template-columns:repeat(3,minmax(0,1fr))}.fc-subjects .fc-options{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fc-option{position:relative;display:block;min-width:44px}
 .fc-option input,.fc-tab input,.fc-check-wrap input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -317,6 +318,9 @@ html:not(.fc-js) .fc-o-date,html:not(.fc-can-ics) .fc-o-ics{display:none}
 
 @supports not selector(:has(*)){.fc-shot,.fc-slot,.fc-panel,.fc-plan-name,.fc-pack,.fc-who{display:block}.fc-tabs{position:static}}
 @media(min-width:620px){.fc-grid{grid-template-columns:1fr 1fr}}
+/* Z10: on a phone the choices are 44 px tall, the smallest comfortable target, so the three rows of them
+   leave more of the first screen to the shots. */
+@media(max-width:599px){.fc-option>span{min-height:44px}}
 @media(min-width:900px){.fc-app{padding-bottom:32px}.fc-tabs{position:sticky;top:0;bottom:auto;margin-top:12px;border:1.5px solid var(--fc-line);border-radius:14px}.fc-next{bottom:24px;right:24px}}
 @media(prefers-reduced-motion:reduce){.fc-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{@page{size:A4;margin:10mm}.fc-access summary::after{display:none}.fc-access::details-content{content-visibility:visible}.fc-app{max-width:none;padding:0;background:#fff;color:#000;font-size:10pt}.fc-tabs,.fc-next,.fc-opts,.fc-group,.fc-listhead,.fc-listfoot,.fc-more,.fc-check-wrap,.fc-note{display:none!important}.fc-hero{background:#fff;color:#000;border:1px solid #000;padding:6pt}.fc-hero *{color:#000!important}.fc-shots{columns:2;column-gap:8pt}.fc-shot{break-inside:avoid;padding:5pt;margin-bottom:5pt;border-radius:4pt;content-visibility:visible}.fc-name{padding-right:0;font-size:10pt}.fc-v-exposure{font-size:13pt}.fc-v-note,.fc-light,.fc-geo,.fc-who{font-size:8.5pt}}
