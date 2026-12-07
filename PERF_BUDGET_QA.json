@@ -2,11 +2,11 @@
   "passed": true,
   "checks": 138,
   "failures": [],
-  "base_url": "http://127.0.0.1:33329/",
+  "base_url": "http://127.0.0.1:44625/",
   "lighthouse": "13.5.0",
   "runs_per_page": 3,
   "host": {
-    "benchmark_index": 2237.5,
+    "benchmark_index": 1949.5,
     "lighthouse_default_for": [
       1500,
       2000
@@ -19,60 +19,60 @@
       "kind": "home",
       "median": {
         "score": 0.99,
-        "kb": 157.2,
+        "kb": 158.0,
         "requests": 7,
-        "first-contentful-paint": 1207.5013658464786,
-        "largest-contentful-paint": 1507.5013658464786,
-        "total-blocking-time": 105.85711422572479,
+        "first-contentful-paint": 1206.9429,
+        "largest-contentful-paint": 1741.4393264051432,
+        "total-blocking-time": 99.39319634945696,
         "cumulative-layout-shift": 0,
-        "speed-index": 1207.5013658464786,
+        "speed-index": 1206.9429,
         "other_origins": [],
         "lcp_element": "Fotografía arquitectónica",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2107.5
+        "benchmark_index": 2038.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 0.99,
-          "first-contentful-paint": 1205.4284569028994,
-          "largest-contentful-paint": 1505.4284569028994,
-          "total-blocking-time": 105.85711422572479,
+          "first-contentful-paint": 1208.213607301086,
+          "largest-contentful-paint": 1508.213607301086,
+          "total-blocking-time": 99.39319634945696,
           "cumulative-layout-shift": 0,
-          "speed-index": 1205.4284569028994,
-          "kb": 157.2,
+          "speed-index": 1208.213607301086,
+          "kb": 158.0,
           "requests": 7,
           "other_origins": [],
           "lcp_element": "Fotografía arquitectónica",
-          "benchmark_index": 2448
+          "benchmark_index": 2038.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 0.99,
-          "first-contentful-paint": 1210.4642145490309,
-          "largest-contentful-paint": 1510.4642145490309,
-          "total-blocking-time": 94.5,
+          "first-contentful-paint": 1205.4393264051432,
+          "largest-contentful-paint": 1741.4393264051432,
+          "total-blocking-time": 86.28033679742839,
           "cumulative-layout-shift": 0,
-          "speed-index": 1210.4642145490309,
-          "kb": 157.2,
+          "speed-index": 1205.4393264051432,
+          "kb": 158.0,
           "requests": 7,
           "other_origins": [],
           "lcp_element": "Fotografía arquitectónica",
-          "benchmark_index": 1680
+          "benchmark_index": 2209
         },
         {
           "lighthouse": "13.5.0",
           "score": 0.98,
-          "first-contentful-paint": 1207.5013658464786,
-          "largest-contentful-paint": 1507.5013658464786,
-          "total-blocking-time": 167.5,
+          "first-contentful-paint": 1206.9429,
+          "largest-contentful-paint": 1750.9429,
+          "total-blocking-time": 139,
           "cumulative-layout-shift": 0,
-          "speed-index": 1207.5013658464786,
-          "kb": 157.2,
+          "speed-index": 1206.9429,
+          "kb": 158.0,
           "requests": 7,
           "other_origins": [],
           "lcp_element": "Fotografía arquitectónica",
-          "benchmark_index": 2107.5
+          "benchmark_index": 1982
         }
       ]
     },
@@ -81,60 +81,60 @@
       "kind": "field card",
       "median": {
         "score": 1,
-        "kb": 58.9,
+        "kb": 59.6,
         "requests": 5,
-        "first-contentful-paint": 1074.3014734364683,
-        "largest-contentful-paint": 1091.8014734364683,
+        "first-contentful-paint": 1093.7319200233057,
+        "largest-contentful-paint": 1102.7264961252622,
         "total-blocking-time": 0,
-        "cumulative-layout-shift": 0,
-        "speed-index": 1074.3014734364683,
+        "cumulative-layout-shift": 0.00258028059839042,
+        "speed-index": 1093.7319200233057,
         "other_origins": [],
-        "lcp_element": "Plan A · Parque El Olivar — Bosque Histórico\nParque El Olivar, San Isidro (Av. …",
+        "lcp_element": "Mañana: luz lateral cálida filtrada por los olivos. Si el cielo entra en cuadro…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2308.5
+        "benchmark_index": 2074.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1062.0733605319697,
-          "largest-contentful-paint": 1081.0733605319697,
-          "total-blocking-time": 0,
-          "cumulative-layout-shift": 0,
-          "speed-index": 1062.0733605319697,
-          "kb": 58.9,
+          "first-contentful-paint": 1102.7264961252622,
+          "largest-contentful-paint": 1102.7264961252622,
+          "total-blocking-time": 6,
+          "cumulative-layout-shift": 0.00258028059839042,
+          "speed-index": 1102.7264961252622,
+          "kb": 59.6,
           "requests": 5,
           "other_origins": [],
-          "lcp_element": "Plan A · Parque El Olivar — Bosque Histórico\nParque El Olivar, San Isidro (Av. …",
-          "benchmark_index": 2450
+          "lcp_element": "Mañana: luz lateral cálida filtrada por los olivos. Si el cielo entra en cuadro…",
+          "benchmark_index": 1701.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1105.6782905703612,
-          "largest-contentful-paint": 1105.6782905703612,
-          "total-blocking-time": 8.5,
-          "cumulative-layout-shift": 0,
-          "speed-index": 1105.6782905703612,
-          "kb": 58.9,
+          "first-contentful-paint": 1093.7319200233057,
+          "largest-contentful-paint": 1093.7319200233057,
+          "total-blocking-time": 0,
+          "cumulative-layout-shift": 0.00258028059839042,
+          "speed-index": 1093.7319200233057,
+          "kb": 59.6,
           "requests": 5,
           "other_origins": [],
-          "lcp_element": "Plan A · Parque El Olivar — Bosque Histórico\nParque El Olivar, San Isidro (Av. …",
-          "benchmark_index": 2216.5
+          "lcp_element": "Mañana: luz lateral cálida filtrada por los olivos. Si el cielo entra en cuadro…",
+          "benchmark_index": 2074.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1074.3014734364683,
-          "largest-contentful-paint": 1091.8014734364683,
+          "first-contentful-paint": 1080.583161156381,
+          "largest-contentful-paint": 1203.166322312762,
           "total-blocking-time": 0,
-          "cumulative-layout-shift": 0,
-          "speed-index": 1074.3014734364683,
-          "kb": 58.9,
+          "cumulative-layout-shift": 0.00258028059839042,
+          "speed-index": 1080.583161156381,
+          "kb": 59.6,
           "requests": 5,
           "other_origins": [],
-          "lcp_element": "Plan A · Parque El Olivar — Bosque Histórico\nParque El Olivar, San Isidro (Av. …",
-          "benchmark_index": 2308.5
+          "lcp_element": "Mañana: luz lateral cálida filtrada por los olivos. Si el cielo entra en cuadro…",
+          "benchmark_index": 2161
         }
       ]
     },
@@ -145,58 +145,58 @@
         "score": 1,
         "kb": 234.2,
         "requests": 6,
-        "first-contentful-paint": 1033.5020464329068,
-        "largest-contentful-paint": 1062.9191242435636,
-        "total-blocking-time": 31.5,
+        "first-contentful-paint": 1027.077122548146,
+        "largest-contentful-paint": 1037.1356500000002,
+        "total-blocking-time": 8,
         "cumulative-layout-shift": 0,
-        "speed-index": 1033.5020464329068,
+        "speed-index": 1027.077122548146,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2116.5
+        "benchmark_index": 1627
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1006.2794161623758,
-          "largest-contentful-paint": 1062.9191242435636,
-          "total-blocking-time": 8.5,
+          "first-contentful-paint": 1013.63565,
+          "largest-contentful-paint": 1037.1356500000002,
+          "total-blocking-time": 5.000000000000057,
           "cumulative-layout-shift": 0,
-          "speed-index": 1006.2794161623758,
+          "speed-index": 1013.63565,
           "kb": 234.2,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2116.5
+          "benchmark_index": 2034
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1035.9053455796447,
-          "largest-contentful-paint": 1035.9053455796447,
-          "total-blocking-time": 31.5,
+          "first-contentful-paint": 1027.077122548146,
+          "largest-contentful-paint": 1027.077122548146,
+          "total-blocking-time": 11,
           "cumulative-layout-shift": 0,
-          "speed-index": 1035.9053455796447,
+          "speed-index": 1027.077122548146,
           "kb": 234.2,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 1836.5
+          "benchmark_index": 1602.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1033.5020464329068,
-          "largest-contentful-paint": 1067.5020464329068,
-          "total-blocking-time": 42,
+          "first-contentful-paint": 1030.9107263835153,
+          "largest-contentful-paint": 1201.8214527670307,
+          "total-blocking-time": 8,
           "cumulative-layout-shift": 0,
-          "speed-index": 1033.5020464329068,
+          "speed-index": 1030.9107263835153,
           "kb": 234.2,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2333
+          "benchmark_index": 1627
         }
       ]
     },
@@ -207,58 +207,58 @@
         "score": 1,
         "kb": 230.5,
         "requests": 6,
-        "first-contentful-paint": 1029.44087697765,
-        "largest-contentful-paint": 1069.1838000000002,
-        "total-blocking-time": 13.5,
+        "first-contentful-paint": 1049.7975579661922,
+        "largest-contentful-paint": 1084.2975579661922,
+        "total-blocking-time": 19.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 1029.44087697765,
+        "speed-index": 1049.7975579661922,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2290
+        "benchmark_index": 1970
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1033.5603254328757,
-          "largest-contentful-paint": 1082.3404881493136,
-          "total-blocking-time": 14.5,
+          "first-contentful-paint": 1014.8947353859958,
+          "largest-contentful-paint": 1065.3421030789937,
+          "total-blocking-time": 9,
           "cumulative-layout-shift": 0,
-          "speed-index": 1033.5603254328757,
+          "speed-index": 1014.8947353859958,
           "kb": 230.5,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 1341.5
+          "benchmark_index": 1895
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1025.7892000000002,
-          "largest-contentful-paint": 1069.1838000000002,
-          "total-blocking-time": 8,
+          "first-contentful-paint": 1049.7975579661922,
+          "largest-contentful-paint": 1084.2975579661922,
+          "total-blocking-time": 19.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 1025.7892000000002,
+          "speed-index": 1049.7975579661922,
           "kb": 230.5,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2290
+          "benchmark_index": 2178
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1029.44087697765,
-          "largest-contentful-paint": 1063.94087697765,
-          "total-blocking-time": 13.5,
+          "first-contentful-paint": 1052.2404245763123,
+          "largest-contentful-paint": 1089.2404245763123,
+          "total-blocking-time": 24.500000000000114,
           "cumulative-layout-shift": 0,
-          "speed-index": 1029.44087697765,
+          "speed-index": 1052.2404245763123,
           "kb": 230.5,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2545
+          "benchmark_index": 1970
         }
       ]
     },
@@ -269,58 +269,58 @@
         "score": 1,
         "kb": 215.1,
         "requests": 6,
-        "first-contentful-paint": 1014.657,
-        "largest-contentful-paint": 1045.7979925020347,
-        "total-blocking-time": 8.500000000000057,
+        "first-contentful-paint": 1023.556776268214,
+        "largest-contentful-paint": 1065.335164402321,
+        "total-blocking-time": 5.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 1014.657,
+        "speed-index": 1023.556776268214,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2363.5
+        "benchmark_index": 1986.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1009.63705,
-          "largest-contentful-paint": 1044.13705,
-          "total-blocking-time": 9.5,
+          "first-contentful-paint": 1023.556776268214,
+          "largest-contentful-paint": 1065.335164402321,
+          "total-blocking-time": 2,
           "cumulative-layout-shift": 0,
-          "speed-index": 1009.63705,
+          "speed-index": 1023.556776268214,
           "kb": 215.1,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2363.5
+          "benchmark_index": 1986.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1014.657,
-          "largest-contentful-paint": 1063.9855000000002,
-          "total-blocking-time": 8.500000000000057,
+          "first-contentful-paint": 1031.1331250035964,
+          "largest-contentful-paint": 1031.1331250035964,
+          "total-blocking-time": 5.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 1014.657,
+          "speed-index": 1031.1331250035964,
           "kb": 215.1,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2426.5
+          "benchmark_index": 2030
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1016.7979925020347,
-          "largest-contentful-paint": 1045.7979925020347,
-          "total-blocking-time": 7.5,
+          "first-contentful-paint": 1006.1461,
+          "largest-contentful-paint": 1066.7191500000001,
+          "total-blocking-time": 11.500000000000057,
           "cumulative-layout-shift": 0,
-          "speed-index": 1016.7979925020347,
+          "speed-index": 1006.1461,
           "kb": 215.1,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2148.5
+          "benchmark_index": 1921
         }
       ]
     },
@@ -331,58 +331,58 @@
         "score": 1,
         "kb": 223.4,
         "requests": 6,
-        "first-contentful-paint": 1012.3322830957646,
-        "largest-contentful-paint": 1060.998424643647,
-        "total-blocking-time": 11.000000000000057,
+        "first-contentful-paint": 1031.94415,
+        "largest-contentful-paint": 1066.3764,
+        "total-blocking-time": 7.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 1012.3322830957646,
+        "speed-index": 1031.94415,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2138.5
+        "benchmark_index": 1977.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1007.6023216647787,
-          "largest-contentful-paint": 1057.9034824971682,
-          "total-blocking-time": 13.499999999999943,
+          "first-contentful-paint": 1031.94415,
+          "largest-contentful-paint": 1066.94415,
+          "total-blocking-time": 10,
           "cumulative-layout-shift": 0,
-          "speed-index": 1007.6023216647787,
+          "speed-index": 1031.94415,
           "kb": 223.4,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2244
+          "benchmark_index": 1670.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1013.684151222273,
-          "largest-contentful-paint": 1067.0262268334095,
-          "total-blocking-time": 11.000000000000057,
+          "first-contentful-paint": 1007.7390530250303,
+          "largest-contentful-paint": 1057.6085795375457,
+          "total-blocking-time": 2.000000000000057,
           "cumulative-layout-shift": 0,
-          "speed-index": 1013.684151222273,
+          "speed-index": 1007.7390530250303,
           "kb": 223.4,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2138.5
+          "benchmark_index": 2240
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1012.3322830957646,
-          "largest-contentful-paint": 1060.998424643647,
-          "total-blocking-time": 7.500000000000057,
+          "first-contentful-paint": 1033.8764,
+          "largest-contentful-paint": 1066.3764,
+          "total-blocking-time": 7.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 1012.3322830957646,
+          "speed-index": 1033.8764,
           "kb": 223.4,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2117.5
+          "benchmark_index": 1977.5
         }
       ]
     },
@@ -391,60 +391,60 @@
       "kind": "plan page",
       "median": {
         "score": 1,
-        "kb": 221.4,
+        "kb": 221.5,
         "requests": 6,
-        "first-contentful-paint": 1026.1388602584188,
-        "largest-contentful-paint": 1062.2644016115623,
+        "first-contentful-paint": 1019.1987607002166,
+        "largest-contentful-paint": 1051.1987607002166,
         "total-blocking-time": 10.5,
         "cumulative-layout-shift": 0,
-        "speed-index": 1026.1388602584188,
+        "speed-index": 1019.1987607002166,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2142
+        "benchmark_index": 1366.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1041.8083602586694,
-          "largest-contentful-paint": 1041.8083602586694,
+          "first-contentful-paint": 1023.8039203217069,
+          "largest-contentful-paint": 1023.8039203217069,
+          "total-blocking-time": 12.5,
+          "cumulative-layout-shift": 0,
+          "speed-index": 1023.8039203217069,
+          "kb": 221.5,
+          "requests": 6,
+          "other_origins": [],
+          "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
+          "benchmark_index": 1873
+        },
+        {
+          "lighthouse": "13.5.0",
+          "score": 1,
+          "first-contentful-paint": 1019.1987607002166,
+          "largest-contentful-paint": 1051.1987607002166,
           "total-blocking-time": 10.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 1041.8083602586694,
-          "kb": 221.4,
+          "speed-index": 1019.1987607002166,
+          "kb": 221.5,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2142
+          "benchmark_index": 1366.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1026.1388602584188,
-          "largest-contentful-paint": 1071.2082903876283,
-          "total-blocking-time": 11.5,
+          "first-contentful-paint": 1005.78815,
+          "largest-contentful-paint": 1054.682225,
+          "total-blocking-time": 1,
           "cumulative-layout-shift": 0,
-          "speed-index": 1026.1388602584188,
-          "kb": 221.4,
+          "speed-index": 1005.78815,
+          "kb": 221.5,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2231
-        },
-        {
-          "lighthouse": "13.5.0",
-          "score": 1,
-          "first-contentful-paint": 1012.8429344077082,
-          "largest-contentful-paint": 1062.2644016115623,
-          "total-blocking-time": 3,
-          "cumulative-layout-shift": 0,
-          "speed-index": 1012.8429344077082,
-          "kb": 221.4,
-          "requests": 6,
-          "other_origins": [],
-          "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 1710
+          "benchmark_index": 1272
         }
       ]
     },
@@ -455,58 +455,58 @@
         "score": 1,
         "kb": 224.8,
         "requests": 6,
-        "first-contentful-paint": 856.9167,
-        "largest-contentful-paint": 906.37505,
-        "total-blocking-time": 7.5,
+        "first-contentful-paint": 889.95845,
+        "largest-contentful-paint": 915.4950164524404,
+        "total-blocking-time": 15.999999999999943,
         "cumulative-layout-shift": 0,
-        "speed-index": 856.9167,
+        "speed-index": 889.95845,
         "other_origins": [],
         "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2384.5
+        "benchmark_index": 1789.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 856.9167,
-          "largest-contentful-paint": 906.37505,
-          "total-blocking-time": 7.5,
+          "first-contentful-paint": 903.9531,
+          "largest-contentful-paint": 932.4531,
+          "total-blocking-time": 3.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 856.9167,
+          "speed-index": 903.9531,
           "kb": 224.8,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2491.5
+          "benchmark_index": 2054.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 877.1384904960078,
-          "largest-contentful-paint": 904.6384904960078,
-          "total-blocking-time": 2.5,
+          "first-contentful-paint": 882.4950164524404,
+          "largest-contentful-paint": 915.4950164524404,
+          "total-blocking-time": 15.999999999999943,
           "cumulative-layout-shift": 0,
-          "speed-index": 877.1384904960078,
+          "speed-index": 882.4950164524404,
           "kb": 224.8,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2384.5
+          "benchmark_index": 1758
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 854.45305,
-          "largest-contentful-paint": 910.6795749999999,
-          "total-blocking-time": 9.999999999999943,
+          "first-contentful-paint": 889.95845,
+          "largest-contentful-paint": 889.95845,
+          "total-blocking-time": 27.500000000000057,
           "cumulative-layout-shift": 0,
-          "speed-index": 854.45305,
+          "speed-index": 889.95845,
           "kb": 224.8,
           "requests": 6,
           "other_origins": [],
           "lcp_element": "Cómo comprobarlo: haz una foto, amplíala al 100% y revisa foco, movimiento, alt…",
-          "benchmark_index": 2272.5
+          "benchmark_index": 1789.5
         }
       ]
     },
@@ -517,58 +517,58 @@
         "score": 1,
         "kb": 82.4,
         "requests": 2,
-        "first-contentful-paint": 1306.1721019723086,
-        "largest-contentful-paint": 1306.1721019723086,
-        "total-blocking-time": 10,
+        "first-contentful-paint": 1333.576796461558,
+        "largest-contentful-paint": 1333.576796461558,
+        "total-blocking-time": 7,
         "cumulative-layout-shift": 0,
-        "speed-index": 1306.1721019723086,
+        "speed-index": 1333.576796461558,
         "other_origins": [],
         "lcp_element": "Fotografía\narquitectónica",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2318
+        "benchmark_index": 1856
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1334.1788980351046,
-          "largest-contentful-paint": 1334.1788980351046,
-          "total-blocking-time": 6.5,
+          "first-contentful-paint": 1333.576796461558,
+          "largest-contentful-paint": 1333.576796461558,
+          "total-blocking-time": 14.5,
           "cumulative-layout-shift": 0,
-          "speed-index": 1334.1788980351046,
+          "speed-index": 1333.576796461558,
           "kb": 82.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Fotografía\narquitectónica",
-          "benchmark_index": 2318
+          "benchmark_index": 1293.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1217.4436055154565,
-          "largest-contentful-paint": 1217.4436055154565,
-          "total-blocking-time": 20,
+          "first-contentful-paint": 1317.2582929184828,
+          "largest-contentful-paint": 1317.2582929184828,
+          "total-blocking-time": 7,
           "cumulative-layout-shift": 0,
-          "speed-index": 1217.4436055154565,
+          "speed-index": 1317.2582929184828,
           "kb": 82.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Fotografía\narquitectónica",
-          "benchmark_index": 2231
+          "benchmark_index": 2033
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 1306.1721019723086,
-          "largest-contentful-paint": 1306.1721019723086,
-          "total-blocking-time": 10,
+          "first-contentful-paint": 1341.5242161458611,
+          "largest-contentful-paint": 1341.5242161458611,
+          "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 1306.1721019723086,
+          "speed-index": 1341.5242161458611,
           "kb": 82.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Fotografía\narquitectónica",
-          "benchmark_index": 2569
+          "benchmark_index": 1856
         }
       ]
     },
@@ -579,58 +579,58 @@
         "score": 1,
         "kb": 11.5,
         "requests": 2,
-        "first-contentful-paint": 691.1954,
-        "largest-contentful-paint": 752.0231000000001,
+        "first-contentful-paint": 688.33825,
+        "largest-contentful-paint": 752.6557,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 691.1954,
+        "speed-index": 688.33825,
         "other_origins": [],
         "lcp_element": "Nueve familias técnicas, la física que las explica y las fuentes en video que l…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2155.5
+        "benchmark_index": 1502.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 691.1954,
-          "largest-contentful-paint": 691.1954,
+          "first-contentful-paint": 688.33825,
+          "largest-contentful-paint": 752.6765,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 691.1954,
+          "speed-index": 688.33825,
           "kb": 11.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Nueve familias técnicas, la física que las explica y las fuentes en video que l…",
-          "benchmark_index": 2155.5
+          "benchmark_index": 1850.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 694.053025,
-          "largest-contentful-paint": 752.1060500000001,
+          "first-contentful-paint": 688.32785,
+          "largest-contentful-paint": 752.6557,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 694.053025,
+          "speed-index": 688.32785,
           "kb": 11.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Nueve familias técnicas, la física que las explica y las fuentes en video que l…",
-          "benchmark_index": 2038.5
+          "benchmark_index": 1502.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 678.01155,
-          "largest-contentful-paint": 752.0231000000001,
+          "first-contentful-paint": 689.13795,
+          "largest-contentful-paint": 752.2759000000001,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 678.01155,
+          "speed-index": 689.13795,
           "kb": 11.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Nueve familias técnicas, la física que las explica y las fuentes en video que l…",
-          "benchmark_index": 2310.5
+          "benchmark_index": 1385
         }
       ]
     },
@@ -641,58 +641,58 @@
         "score": 1,
         "kb": 3.4,
         "requests": 2,
-        "first-contentful-paint": 628.58795,
-        "largest-contentful-paint": 752.0416,
+        "first-contentful-paint": 629.6027,
+        "largest-contentful-paint": 751.5990999999999,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 628.58795,
+        "speed-index": 629.6027,
         "other_origins": [],
         "lcp_element": "Protocolo de fotografía arquitectónica",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2108.5
+        "benchmark_index": 1695
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 638.0208,
-          "largest-contentful-paint": 752.0416,
+          "first-contentful-paint": 626.79955,
+          "largest-contentful-paint": 751.5990999999999,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 638.0208,
+          "speed-index": 626.79955,
           "kb": 3.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Protocolo de fotografía arquitectónica",
-          "benchmark_index": 2349.5
+          "benchmark_index": 1871.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 628.58795,
-          "largest-contentful-paint": 753.1759,
+          "first-contentful-paint": 636.0497,
+          "largest-contentful-paint": 752.0994000000001,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 628.58795,
+          "speed-index": 636.0497,
           "kb": 3.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Protocolo de fotografía arquitectónica",
-          "benchmark_index": 2108.5
+          "benchmark_index": 1642.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 622.5863,
-          "largest-contentful-paint": 751.1726000000001,
+          "first-contentful-paint": 629.6027,
+          "largest-contentful-paint": 751.2054,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 622.5863,
+          "speed-index": 629.6027,
           "kb": 3.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Protocolo de fotografía arquitectónica",
-          "benchmark_index": 2045
+          "benchmark_index": 1695
         }
       ]
     },
@@ -703,58 +703,58 @@
         "score": 1,
         "kb": 3.7,
         "requests": 2,
-        "first-contentful-paint": 629.5951,
-        "largest-contentful-paint": 751.1902,
+        "first-contentful-paint": 634.86295,
+        "largest-contentful-paint": 751.5051000000001,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 629.5951,
+        "speed-index": 634.86295,
         "other_origins": [],
         "lcp_element": "Abre tu ruta en iPhone 13 Pro",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2210.5
+        "benchmark_index": 2089
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 629.5951,
-          "largest-contentful-paint": 751.1902,
+          "first-contentful-paint": 636.75255,
+          "largest-contentful-paint": 751.5051000000001,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 629.5951,
+          "speed-index": 636.75255,
           "kb": 3.7,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Abre tu ruta en iPhone 13 Pro",
-          "benchmark_index": 2210.5
+          "benchmark_index": 1971.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 626.796,
-          "largest-contentful-paint": 751.5920000000001,
+          "first-contentful-paint": 631.316025,
+          "largest-contentful-paint": 750.6320499999999,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 626.796,
+          "speed-index": 631.316025,
           "kb": 3.7,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Abre tu ruta en iPhone 13 Pro",
-          "benchmark_index": 2485
+          "benchmark_index": 2089
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 635.3673,
-          "largest-contentful-paint": 750.7346,
+          "first-contentful-paint": 634.86295,
+          "largest-contentful-paint": 751.7258999999999,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 635.3673,
+          "speed-index": 634.86295,
           "kb": 3.7,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Abre tu ruta en iPhone 13 Pro",
-          "benchmark_index": 1861.5
+          "benchmark_index": 2123
         }
       ]
     },
@@ -765,58 +765,58 @@
         "score": 1,
         "kb": 2.5,
         "requests": 2,
-        "first-contentful-paint": 632.5237,
-        "largest-contentful-paint": 751.0473999999999,
+        "first-contentful-paint": 628.8581,
+        "largest-contentful-paint": 629.9367,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 632.5237,
+        "speed-index": 628.8581,
         "other_origins": [],
         "lcp_element": "1. Mirador Catalina Recavarren\nMirador Catalina Recavarren, Pasaje La Ermita, B…",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2282
+        "benchmark_index": 2077.5
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 637.2375,
-          "largest-contentful-paint": 750.4749999999999,
+          "first-contentful-paint": 629.9367,
+          "largest-contentful-paint": 629.9367,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 637.2375,
+          "speed-index": 629.9367,
           "kb": 2.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "1. Mirador Catalina Recavarren\nMirador Catalina Recavarren, Pasaje La Ermita, B…",
-          "benchmark_index": 1665
+          "benchmark_index": 2013
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 632.5237,
-          "largest-contentful-paint": 751.0473999999999,
+          "first-contentful-paint": 628.8581,
+          "largest-contentful-paint": 751.7162000000001,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 632.5237,
+          "speed-index": 628.8581,
           "kb": 2.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "1. Mirador Catalina Recavarren\nMirador Catalina Recavarren, Pasaje La Ermita, B…",
-          "benchmark_index": 2294.5
+          "benchmark_index": 2127.5
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 623.69315,
-          "largest-contentful-paint": 751.3862999999999,
+          "first-contentful-paint": 622.81895,
+          "largest-contentful-paint": 622.81895,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 623.69315,
+          "speed-index": 622.81895,
           "kb": 2.5,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "1. Mirador Catalina Recavarren\nMirador Catalina Recavarren, Pasaje La Ermita, B…",
-          "benchmark_index": 2282
+          "benchmark_index": 2077.5
         }
       ]
     },
@@ -827,67 +827,67 @@
         "score": 1,
         "kb": 1.4,
         "requests": 2,
-        "first-contentful-paint": 635.80175,
-        "largest-contentful-paint": 751.1348,
+        "first-contentful-paint": 637.61265,
+        "largest-contentful-paint": 637.61265,
         "total-blocking-time": 0,
         "cumulative-layout-shift": 0,
-        "speed-index": 635.80175,
+        "speed-index": 637.61265,
         "other_origins": [],
         "lcp_element": "Esta página no existe",
         "lighthouse": "13.5.0",
-        "benchmark_index": 2420.5
+        "benchmark_index": 1929
       },
       "runs": [
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 635.80175,
-          "largest-contentful-paint": 635.80175,
+          "first-contentful-paint": 637.61265,
+          "largest-contentful-paint": 637.61265,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 635.80175,
+          "speed-index": 637.61265,
           "kb": 1.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Esta página no existe",
-          "benchmark_index": 2520
+          "benchmark_index": 1929
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 638.847,
-          "largest-contentful-paint": 751.694,
+          "first-contentful-paint": 642.70005,
+          "largest-contentful-paint": 751.4001000000001,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 638.847,
+          "speed-index": 642.70005,
           "kb": 1.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Esta página no existe",
-          "benchmark_index": 2420.5
+          "benchmark_index": 1556
         },
         {
           "lighthouse": "13.5.0",
           "score": 1,
-          "first-contentful-paint": 630.5674,
-          "largest-contentful-paint": 751.1348,
+          "first-contentful-paint": 634.90675,
+          "largest-contentful-paint": 634.90675,
           "total-blocking-time": 0,
           "cumulative-layout-shift": 0,
-          "speed-index": 630.5674,
+          "speed-index": 634.90675,
           "kb": 1.4,
           "requests": 2,
           "other_origins": [],
           "lcp_element": "Esta página no existe",
-          "benchmark_index": 1884
+          "benchmark_index": 2097
         }
       ]
     }
   ],
   "taps": {
-    "host_benchmark_index": 2105.5,
+    "host_benchmark_index": 1631.5,
     "rates": {
-      "mid-tier phone": 1.82,
-      "low-tier phone": 6.39
+      "mid-tier phone": 1.54,
+      "low-tier phone": 4.83
     },
     "host_slower_than": [],
     "runs_per_interaction": 5,
@@ -899,9 +899,9 @@
         "tier": "mid-tier phone",
         "median_ms": 56,
         "runs_ms": [
-          48,
-          48,
           56,
+          48,
+          48,
           56,
           56
         ]
@@ -911,13 +911,13 @@
         "action": "open the field card",
         "claim": "shows the card's plans",
         "tier": "mid-tier phone",
-        "median_ms": 75,
+        "median_ms": 90,
         "runs_ms": [
-          73,
-          75,
-          82,
-          81,
-          72
+          89,
+          90,
+          78,
+          108,
+          97
         ]
       },
       {
@@ -925,13 +925,13 @@
         "action": "open the field card",
         "claim": "answers",
         "tier": "low-tier phone",
-        "median_ms": 192,
+        "median_ms": 144,
         "runs_ms": [
-          168,
-          192,
-          232,
-          200,
-          168
+          152,
+          144,
+          208,
+          136,
+          128
         ]
       },
       {
@@ -939,13 +939,13 @@
         "action": "open the field card",
         "claim": "shows the card's plans",
         "tier": "low-tier phone",
-        "median_ms": 306,
+        "median_ms": 269,
         "runs_ms": [
-          241,
-          311,
-          332,
-          306,
-          229
+          294,
+          269,
+          391,
+          262,
+          247
         ]
       },
       {
@@ -955,11 +955,11 @@
         "tier": "mid-tier phone",
         "median_ms": 64,
         "runs_ms": [
-          96,
           64,
           64,
           64,
-          72
+          64,
+          64
         ]
       },
       {
@@ -967,13 +967,13 @@
         "action": "open the field card at tablet width",
         "claim": "shows the first shot",
         "tier": "mid-tier phone",
-        "median_ms": 98,
+        "median_ms": 99,
         "runs_ms": [
-          133,
-          96,
-          96,
-          98,
-          101
+          105,
+          99,
+          92,
+          108,
+          94
         ]
       },
       {
@@ -981,13 +981,13 @@
         "action": "open the field card at tablet width",
         "claim": "answers",
         "tier": "low-tier phone",
-        "median_ms": 208,
+        "median_ms": 160,
         "runs_ms": [
-          208,
-          208,
-          224,
-          192,
-          216
+          144,
+          200,
+          168,
+          160,
+          144
         ]
       },
       {
@@ -995,13 +995,13 @@
         "action": "open the field card at tablet width",
         "claim": "shows the first shot",
         "tier": "low-tier phone",
-        "median_ms": 371,
+        "median_ms": 278,
         "runs_ms": [
-          371,
-          406,
-          371,
-          331,
-          439
+          278,
+          321,
+          280,
+          264,
+          265
         ]
       },
       {
@@ -1009,13 +1009,13 @@
         "action": "open a shot's detail",
         "claim": "answers",
         "tier": "mid-tier phone",
-        "median_ms": 48,
+        "median_ms": 56,
         "runs_ms": [
+          56,
           48,
+          72,
           48,
-          48,
-          48,
-          56
+          64
         ]
       },
       {
@@ -1023,13 +1023,13 @@
         "action": "open a shot's detail",
         "claim": "shows the shot's reasoning",
         "tier": "mid-tier phone",
-        "median_ms": 54,
+        "median_ms": 55,
         "runs_ms": [
-          53,
-          52,
-          54,
-          54,
-          59
+          55,
+          50,
+          70,
+          48,
+          65
         ]
       },
       {
@@ -1037,13 +1037,13 @@
         "action": "open a shot's detail",
         "claim": "answers",
         "tier": "low-tier phone",
-        "median_ms": 144,
+        "median_ms": 136,
         "runs_ms": [
           152,
-          168,
-          144,
+          104,
+          136,
           128,
-          136
+          176
         ]
       },
       {
@@ -1051,13 +1051,13 @@
         "action": "open a shot's detail",
         "claim": "shows the shot's reasoning",
         "tier": "low-tier phone",
-        "median_ms": 149,
+        "median_ms": 140,
         "runs_ms": [
-          151,
-          169,
-          149,
-          132,
-          137
+          152,
+          106,
+          140,
+          130,
+          179
         ]
       },
       {
@@ -1065,11 +1065,11 @@
         "action": "pick another plan",
         "claim": "answers",
         "tier": "mid-tier phone",
-        "median_ms": 32,
+        "median_ms": 24,
         "runs_ms": [
           32,
           32,
-          32,
+          24,
           24,
           24
         ]
@@ -1079,12 +1079,12 @@
         "action": "pick another plan",
         "claim": "shows the plan's name",
         "tier": "mid-tier phone",
-        "median_ms": 31,
+        "median_ms": 27,
         "runs_ms": [
           32,
-          31,
-          33,
+          34,
           23,
+          27,
           25
         ]
       },
@@ -1096,8 +1096,8 @@
         "median_ms": 72,
         "runs_ms": [
           72,
-          104,
-          72,
+          64,
+          56,
           72,
           128
         ]
@@ -1107,97 +1107,97 @@
         "action": "pick another plan",
         "claim": "shows the plan's name",
         "tier": "low-tier phone",
-        "median_ms": 77,
+        "median_ms": 71,
         "runs_ms": [
-          77,
-          104,
-          74,
-          75,
-          130
-        ]
-      },
-      {
-        "page": "field_card.html",
-        "action": "pick another light",
-        "claim": "answers",
-        "tier": "mid-tier phone",
-        "median_ms": 24,
-        "runs_ms": [
-          24,
-          24,
-          24,
-          32,
-          24
-        ]
-      },
-      {
-        "page": "field_card.html",
-        "action": "pick another light",
-        "claim": "shows the settings for that light",
-        "tier": "mid-tier phone",
-        "median_ms": 28,
-        "runs_ms": [
-          28,
-          30,
-          28,
-          32,
-          21
-        ]
-      },
-      {
-        "page": "field_card.html",
-        "action": "pick another light",
-        "claim": "answers",
-        "tier": "low-tier phone",
-        "median_ms": 64,
-        "runs_ms": [
-          64,
-          64,
+          71,
+          70,
           56,
-          96,
-          64
+          72,
+          127
         ]
       },
       {
         "page": "field_card.html",
         "action": "pick another light",
-        "claim": "shows the settings for that light",
-        "tier": "low-tier phone",
-        "median_ms": 66,
-        "runs_ms": [
-          68,
-          66,
-          61,
-          97,
-          63
-        ]
-      },
-      {
-        "page": "field_card.html",
-        "action": "tick a shot",
         "claim": "answers",
         "tier": "mid-tier phone",
         "median_ms": 16,
         "runs_ms": [
           16,
-          24,
           16,
-          24,
+          16,
+          16,
           16
         ]
       },
       {
         "page": "field_card.html",
+        "action": "pick another light",
+        "claim": "shows the settings for that light",
+        "tier": "mid-tier phone",
+        "median_ms": 18,
+        "runs_ms": [
+          17,
+          17,
+          20,
+          18,
+          20
+        ]
+      },
+      {
+        "page": "field_card.html",
+        "action": "pick another light",
+        "claim": "answers",
+        "tier": "low-tier phone",
+        "median_ms": 56,
+        "runs_ms": [
+          48,
+          80,
+          56,
+          88,
+          48
+        ]
+      },
+      {
+        "page": "field_card.html",
+        "action": "pick another light",
+        "claim": "shows the settings for that light",
+        "tier": "low-tier phone",
+        "median_ms": 53,
+        "runs_ms": [
+          48,
+          85,
+          53,
+          88,
+          52
+        ]
+      },
+      {
+        "page": "field_card.html",
         "action": "tick a shot",
-        "claim": "shows the tick",
+        "claim": "answers",
         "tier": "mid-tier phone",
         "median_ms": 16,
         "runs_ms": [
+          24,
           16,
-          22,
+          16,
+          16,
+          24
+        ]
+      },
+      {
+        "page": "field_card.html",
+        "action": "tick a shot",
+        "claim": "shows the tick",
+        "tier": "mid-tier phone",
+        "median_ms": 19,
+        "runs_ms": [
+          19,
           13,
-          21,
-          15
+          19,
+          13,
+          20
         ]
       },
       {
@@ -1205,13 +1205,13 @@
         "action": "tick a shot",
         "claim": "answers",
         "tier": "low-tier phone",
-        "median_ms": 56,
+        "median_ms": 48,
         "runs_ms": [
           48,
-          56,
           48,
-          80,
-          72
+          72,
+          48,
+          80
         ]
       },
       {
@@ -1219,13 +1219,13 @@
         "action": "tick a shot",
         "claim": "shows the tick",
         "tier": "low-tier phone",
-        "median_ms": 61,
+        "median_ms": 53,
         "runs_ms": [
-          55,
-          61,
+          48,
+          51,
+          72,
           53,
-          81,
-          79
+          88
         ]
       }
     ]
@@ -1239,17 +1239,17 @@
     {
       "name": "index.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1207.501
+      "detail": 1206.943
     },
     {
       "name": "index.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1507.501
+      "detail": 1741.439
     },
     {
       "name": "index.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 105.857
+      "detail": 99.393
     },
     {
       "name": "index.html: cumulative-layout-shift ≤ 0.1",
@@ -1259,12 +1259,12 @@
     {
       "name": "index.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1207.501
+      "detail": 1206.943
     },
     {
       "name": "index.html: home transfer ≤ 180 KB",
       "pass": true,
-      "detail": 157.2
+      "detail": 158.0
     },
     {
       "name": "index.html: no request to another origin",
@@ -1279,12 +1279,12 @@
     {
       "name": "field_card.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1074.301
+      "detail": 1093.732
     },
     {
       "name": "field_card.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1091.801
+      "detail": 1102.726
     },
     {
       "name": "field_card.html: total-blocking-time ≤ 200ms",
@@ -1294,17 +1294,17 @@
     {
       "name": "field_card.html: cumulative-layout-shift ≤ 0.1",
       "pass": true,
-      "detail": 0
+      "detail": 0.003
     },
     {
       "name": "field_card.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1074.301
+      "detail": 1093.732
     },
     {
       "name": "field_card.html: field card transfer ≤ 70 KB",
       "pass": true,
-      "detail": 58.9
+      "detail": 59.6
     },
     {
       "name": "field_card.html: no request to another origin",
@@ -1319,17 +1319,17 @@
     {
       "name": "plans/plan_a.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1033.502
+      "detail": 1027.077
     },
     {
       "name": "plans/plan_a.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1062.919
+      "detail": 1037.136
     },
     {
       "name": "plans/plan_a.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 31.5
+      "detail": 8
     },
     {
       "name": "plans/plan_a.html: cumulative-layout-shift ≤ 0.1",
@@ -1339,7 +1339,7 @@
     {
       "name": "plans/plan_a.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1033.502
+      "detail": 1027.077
     },
     {
       "name": "plans/plan_a.html: plan page transfer ≤ 340 KB",
@@ -1359,17 +1359,17 @@
     {
       "name": "plans/plan_b.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1029.441
+      "detail": 1049.798
     },
     {
       "name": "plans/plan_b.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1069.184
+      "detail": 1084.298
     },
     {
       "name": "plans/plan_b.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 13.5
+      "detail": 19.5
     },
     {
       "name": "plans/plan_b.html: cumulative-layout-shift ≤ 0.1",
@@ -1379,7 +1379,7 @@
     {
       "name": "plans/plan_b.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1029.441
+      "detail": 1049.798
     },
     {
       "name": "plans/plan_b.html: plan page transfer ≤ 340 KB",
@@ -1399,17 +1399,17 @@
     {
       "name": "plans/plan_c.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1014.657
+      "detail": 1023.557
     },
     {
       "name": "plans/plan_c.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1045.798
+      "detail": 1065.335
     },
     {
       "name": "plans/plan_c.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 8.5
+      "detail": 5.5
     },
     {
       "name": "plans/plan_c.html: cumulative-layout-shift ≤ 0.1",
@@ -1419,7 +1419,7 @@
     {
       "name": "plans/plan_c.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1014.657
+      "detail": 1023.557
     },
     {
       "name": "plans/plan_c.html: plan page transfer ≤ 340 KB",
@@ -1439,17 +1439,17 @@
     {
       "name": "plans/plan_d.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1012.332
+      "detail": 1031.944
     },
     {
       "name": "plans/plan_d.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1060.998
+      "detail": 1066.376
     },
     {
       "name": "plans/plan_d.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 11.0
+      "detail": 7.5
     },
     {
       "name": "plans/plan_d.html: cumulative-layout-shift ≤ 0.1",
@@ -1459,7 +1459,7 @@
     {
       "name": "plans/plan_d.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1012.332
+      "detail": 1031.944
     },
     {
       "name": "plans/plan_d.html: plan page transfer ≤ 340 KB",
@@ -1479,12 +1479,12 @@
     {
       "name": "plans/plan_e.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1026.139
+      "detail": 1019.199
     },
     {
       "name": "plans/plan_e.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1062.264
+      "detail": 1051.199
     },
     {
       "name": "plans/plan_e.html: total-blocking-time ≤ 200ms",
@@ -1499,12 +1499,12 @@
     {
       "name": "plans/plan_e.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1026.139
+      "detail": 1019.199
     },
     {
       "name": "plans/plan_e.html: plan page transfer ≤ 340 KB",
       "pass": true,
-      "detail": 221.4
+      "detail": 221.5
     },
     {
       "name": "plans/plan_e.html: no request to another origin",
@@ -1519,17 +1519,17 @@
     {
       "name": "plans/plan_f.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 856.917
+      "detail": 889.958
     },
     {
       "name": "plans/plan_f.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 906.375
+      "detail": 915.495
     },
     {
       "name": "plans/plan_f.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 7.5
+      "detail": 16.0
     },
     {
       "name": "plans/plan_f.html: cumulative-layout-shift ≤ 0.1",
@@ -1539,7 +1539,7 @@
     {
       "name": "plans/plan_f.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 856.917
+      "detail": 889.958
     },
     {
       "name": "plans/plan_f.html: plan page transfer ≤ 340 KB",
@@ -1559,17 +1559,17 @@
     {
       "name": "challenges/arquitectura-en-foco/index.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 1306.172
+      "detail": 1333.577
     },
     {
       "name": "challenges/arquitectura-en-foco/index.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 1306.172
+      "detail": 1333.577
     },
     {
       "name": "challenges/arquitectura-en-foco/index.html: total-blocking-time ≤ 200ms",
       "pass": true,
-      "detail": 10
+      "detail": 7
     },
     {
       "name": "challenges/arquitectura-en-foco/index.html: cumulative-layout-shift ≤ 0.1",
@@ -1579,7 +1579,7 @@
     {
       "name": "challenges/arquitectura-en-foco/index.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 1306.172
+      "detail": 1333.577
     },
     {
       "name": "challenges/arquitectura-en-foco/index.html: challenge transfer ≤ 100 KB",
@@ -1599,12 +1599,12 @@
     {
       "name": "challenges/arquitectura-en-foco/wiki-tecnicas.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 691.195
+      "detail": 688.338
     },
     {
       "name": "challenges/arquitectura-en-foco/wiki-tecnicas.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 752.023
+      "detail": 752.656
     },
     {
       "name": "challenges/arquitectura-en-foco/wiki-tecnicas.html: total-blocking-time ≤ 200ms",
@@ -1619,7 +1619,7 @@
     {
       "name": "challenges/arquitectura-en-foco/wiki-tecnicas.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 691.195
+      "detail": 688.338
     },
     {
       "name": "challenges/arquitectura-en-foco/wiki-tecnicas.html: challenge guide transfer ≤ 40 KB",
@@ -1639,12 +1639,12 @@
     {
       "name": "challenges/arquitectura-en-foco/field-card.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 628.588
+      "detail": 629.603
     },
     {
       "name": "challenges/arquitectura-en-foco/field-card.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 752.042
+      "detail": 751.599
     },
     {
       "name": "challenges/arquitectura-en-foco/field-card.html: total-blocking-time ≤ 200ms",
@@ -1659,7 +1659,7 @@
     {
       "name": "challenges/arquitectura-en-foco/field-card.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 628.588
+      "detail": 629.603
     },
     {
       "name": "challenges/arquitectura-en-foco/field-card.html: challenge guide transfer ≤ 40 KB",
@@ -1679,12 +1679,12 @@
     {
       "name": "challenges/arquitectura-en-foco/iphone-maps.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 629.595
+      "detail": 634.863
     },
     {
       "name": "challenges/arquitectura-en-foco/iphone-maps.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 751.19
+      "detail": 751.505
     },
     {
       "name": "challenges/arquitectura-en-foco/iphone-maps.html: total-blocking-time ≤ 200ms",
@@ -1699,7 +1699,7 @@
     {
       "name": "challenges/arquitectura-en-foco/iphone-maps.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 629.595
+      "detail": 634.863
     },
     {
       "name": "challenges/arquitectura-en-foco/iphone-maps.html: challenge guide transfer ≤ 40 KB",
@@ -1719,12 +1719,12 @@
     {
       "name": "challenges/arquitectura-en-foco/maps/barranco-tour-1.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 632.524
+      "detail": 628.858
     },
     {
       "name": "challenges/arquitectura-en-foco/maps/barranco-tour-1.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 751.047
+      "detail": 629.937
     },
     {
       "name": "challenges/arquitectura-en-foco/maps/barranco-tour-1.html: total-blocking-time ≤ 200ms",
@@ -1739,7 +1739,7 @@
     {
       "name": "challenges/arquitectura-en-foco/maps/barranco-tour-1.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 632.524
+      "detail": 628.858
     },
     {
       "name": "challenges/arquitectura-en-foco/maps/barranco-tour-1.html: route map transfer ≤ 20 KB",
@@ -1759,12 +1759,12 @@
     {
       "name": "404.html: first-contentful-paint ≤ 1800ms",
       "pass": true,
-      "detail": 635.802
+      "detail": 637.613
     },
     {
       "name": "404.html: largest-contentful-paint ≤ 2500ms",
       "pass": true,
-      "detail": 751.135
+      "detail": 637.613
     },
     {
       "name": "404.html: total-blocking-time ≤ 200ms",
@@ -1779,7 +1779,7 @@
     {
       "name": "404.html: speed-index ≤ 3400ms",
       "pass": true,
-      "detail": 635.802
+      "detail": 637.613
     },
     {
       "name": "404.html: not found transfer ≤ 20 KB",
@@ -1796,7 +1796,7 @@
       "pass": true,
       "detail": {
         "answered_ms": 0,
-        "shown_ms": 310
+        "shown_ms": 313
       }
     },
     {
@@ -1812,17 +1812,17 @@
     {
       "name": "index.html: open the field card shows the card's plans within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 75
+      "detail": 90
     },
     {
       "name": "index.html: open the field card answers within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 192
+      "detail": 144
     },
     {
       "name": "index.html: open the field card shows the card's plans within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 306
+      "detail": 269
     },
     {
       "name": "index.html: open the field card at tablet width answers within 200 ms on a mid-tier phone",
@@ -1832,47 +1832,47 @@
     {
       "name": "index.html: open the field card at tablet width shows the first shot within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 98
+      "detail": 99
     },
     {
       "name": "index.html: open the field card at tablet width answers within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 208
+      "detail": 160
     },
     {
       "name": "index.html: open the field card at tablet width shows the first shot within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 371
+      "detail": 278
     },
     {
       "name": "index.html: open a shot's detail answers within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 48
+      "detail": 56
     },
     {
       "name": "index.html: open a shot's detail shows the shot's reasoning within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 54
+      "detail": 55
     },
     {
       "name": "index.html: open a shot's detail answers within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 144
+      "detail": 136
     },
     {
       "name": "index.html: open a shot's detail shows the shot's reasoning within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 149
+      "detail": 140
     },
     {
       "name": "field_card.html: pick another plan answers within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 32
+      "detail": 24
     },
     {
       "name": "field_card.html: pick another plan shows the plan's name within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 31
+      "detail": 27
     },
     {
       "name": "field_card.html: pick another plan answers within 500 ms on a low-tier phone",
@@ -1882,27 +1882,27 @@
     {
       "name": "field_card.html: pick another plan shows the plan's name within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 77
+      "detail": 71
     },
     {
       "name": "field_card.html: pick another light answers within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 24
+      "detail": 16
     },
     {
       "name": "field_card.html: pick another light shows the settings for that light within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 28
+      "detail": 18
     },
     {
       "name": "field_card.html: pick another light answers within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 64
+      "detail": 56
     },
     {
       "name": "field_card.html: pick another light shows the settings for that light within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 66
+      "detail": 53
     },
     {
       "name": "field_card.html: tick a shot answers within 200 ms on a mid-tier phone",
@@ -1912,21 +1912,21 @@
     {
       "name": "field_card.html: tick a shot shows the tick within 200 ms on a mid-tier phone",
       "pass": true,
-      "detail": 16
+      "detail": 19
     },
     {
       "name": "field_card.html: tick a shot answers within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 56
+      "detail": 48
     },
     {
       "name": "field_card.html: tick a shot shows the tick within 500 ms on a low-tier phone",
       "pass": true,
-      "detail": 61
+      "detail": 53
     }
   ],
-  "audited_at": "2026-11-21T20:32:19.817773+00:00",
-  "audited_commit": "e4562e66b0a8ec5e40f5c26799323a78449985eb",
+  "audited_at": "2026-12-07T16:19:14.054977+00:00",
+  "audited_commit": "43ce424cd676da0f7738e5d969c1f58bf6be8251",
   "audited_artifacts": {
     "dist/canon6d_sota_hosted/404.html": "c9e6e0690f38ab19c39d3bd822e8effb5730372fb335bc728a22dcbe7745faae",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/field-card.html": "6db45a6a235f773bee9b7b5f2b92a91d1f0804692fae7787d9b7cd16c4d84bf5",
@@ -1934,13 +1934,13 @@
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/iphone-maps.html": "de4a2bd8e31ec946c57507e98b67160571d5030e9fd738beef70ae121e69bc5d",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/maps/barranco-tour-1.html": "0b184cbf11b040effb17383b0d4ea44bd6849d692975fdc887b52f0466d781db",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/wiki-tecnicas.html": "2be9f010f8df17cc7cfd4c7e59c809ac970ae9d974558e1f17d100825f65b3a1",
-    "dist/canon6d_sota_hosted/field_card.html": "b679904edb1c83847883c98ebf0e0a1718af562bda58400f5eeaf35385478bf6",
-    "dist/canon6d_sota_hosted/index.html": "9aa76a21c7465711dbd2b22d2eebe90e3f4acb4039c97b02b3cf988c3862b4c3",
-    "dist/canon6d_sota_hosted/plans/plan_a.html": "9f60bf6419cac64dd38536837153857d08b56f3745b0b078b656a446450b7a1b",
-    "dist/canon6d_sota_hosted/plans/plan_b.html": "efab9fed1648057630ad46433367ea37ddf581495a0c3d5853045de9022e4894",
-    "dist/canon6d_sota_hosted/plans/plan_c.html": "e5c603afa1bbf5e018f85cf2a97cb8b72b6ae9947919363f5668bc85832c2b43",
-    "dist/canon6d_sota_hosted/plans/plan_d.html": "06249dd8028e04d9d1984b2c89d918d1370631529488213aa07c1d08d6192b48",
-    "dist/canon6d_sota_hosted/plans/plan_e.html": "5cd15181ff802589eb5a73f2c5d74371ca4a1365e03c98595c32f10b9ab237d9",
-    "dist/canon6d_sota_hosted/plans/plan_f.html": "e5bc09778c11e58841a7e2a752d8fb330fe233402b9d861905b645edd8068919"
+    "dist/canon6d_sota_hosted/field_card.html": "a244646e7068d6a4374e5d60c36acd71ba0f0ecb2fdcc1d157b2b2d57ec06e1c",
+    "dist/canon6d_sota_hosted/index.html": "770ad8626666e988531c3c09123da816b618e82d8931cfdee6405912e9258284",
+    "dist/canon6d_sota_hosted/plans/plan_a.html": "62f21b6de28cc70a3a2324e9810adde1ec1f4943764da7c060aa601bbdf3ab88",
+    "dist/canon6d_sota_hosted/plans/plan_b.html": "8acf615cb3bb5abed8b8607bc75af3953b5dcbc6937ea39d6992bf0b6567e840",
+    "dist/canon6d_sota_hosted/plans/plan_c.html": "4c5a439faa98acc6fc38950b3f78fe4ee9ff3d6a3b4cf9767ecfe87ea098366c",
+    "dist/canon6d_sota_hosted/plans/plan_d.html": "5f29c5696e186b9a26ce74c3745eb9c438ac9a5f8af3a9aa1300862025bd5230",
+    "dist/canon6d_sota_hosted/plans/plan_e.html": "73643b44850de099cf46f9f54dcf6c29d96b45009d87df54a310d6b1db2a5745",
+    "dist/canon6d_sota_hosted/plans/plan_f.html": "b0930728c9d9833693a6e5dfc118a25721e006217016476cefe0d5040f0c9885"
   }
 }

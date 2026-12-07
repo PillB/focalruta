@@ -1118,10 +1118,10 @@
       "detail": []
     }
   ],
-  "audited_at": "2026-11-21T19:48:52.408987+00:00",
-  "audited_commit": "e4562e66b0a8ec5e40f5c26799323a78449985eb",
+  "audited_at": "2026-12-07T15:34:51.882249+00:00",
+  "audited_commit": "43ce424cd676da0f7738e5d969c1f58bf6be8251",
   "audited_artifacts": {
-    "dist/canon6d_sota_hosted/index.html": "9aa76a21c7465711dbd2b22d2eebe90e3f4acb4039c97b02b3cf988c3862b4c3",
-    "index.html": "dfe343426312a96ba52da582a14008761ac2fa58035405a3c3cab26b0c317cf6"
+    "dist/canon6d_sota_hosted/index.html": "770ad8626666e988531c3c09123da816b618e82d8931cfdee6405912e9258284",
+    "index.html": "80f9344298eca0bc28f9aa2db9b5116a07e9abfb87cb88a7b4bf43927d82c599"
   }
 }

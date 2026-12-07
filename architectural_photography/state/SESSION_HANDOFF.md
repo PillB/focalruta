@@ -4013,3 +4013,99 @@ Investigación tras las dos hipótesis de arreglo que fallaron (regla de escalad
 | `verify_architecture.py`, `verify_release.py`, `ruff … C901` a 10 | 0, 0, 0 | `checks_failed: []` dos veces, limpio |
 
 Los seis informes de navegador se generaron sobre e4562e6 sin cambios locales (no «+dirty»).
+
+## Ronda 22 · La primera pantalla de la tarjeta de campo en el teléfono (2026-12-07)
+
+Pablo eligió «Plegar la nota de acceso» (6 dic) en la tarjeta «¿Debe la tarjeta de campo mostrar la
+primera toma en la primera pantalla del teléfono?». Medido, plegar la nota sola no lo consigue: antes
+de cualquier cambio la exposición de la primera toma terminaba entre 383 y 561 px por debajo de la
+barra en 390 × 844. Publiqué una segunda tarjeta («¿Cuánto
+compacto la parte de arriba?»: toda la parte de arriba, recomendada; notas y opciones; sólo la nota)
+y construí la recomendada, un commit por cambio, para poder quitar cualquiera:
+
+1. ea51b0c, Z11: la nota de acceso es una línea, un resumen escrito para cada plan en
+   `plans_data.py` («sesión organizada: pídela a PROLIMA» en el plan D), que se abre
+   (`<details>`, también sin JavaScript) a la nota entera.
+2. 19444ad, Z10: fecha, pantalla de noche, no apagar y calendario detrás de una fila
+   «Opciones · fecha · pantalla · calendario» que nombra sólo lo que funciona ahí.
+3. c32b67e, Z10: una línea de instrucciones sobre la lista; la nota de los valores y «Reiniciar esta
+   lista» van al final.
+4. 44f8500, Z10: desde 375 px Plan, Luz y Con quién al lado de sus botones, de 44 px en el teléfono.
+5. 43ce424, Z10: bajo 600 px el subtítulo y los títulos «Luz en Lima» y «Tomas» quedan sólo para
+   lectores de pantalla; márgenes más justos; la barra del diálogo dice «Tu avance se guarda aquí» en
+   una línea. Añade la comprobación de primera pantalla.
+
+«Notas y opciones» son los commits 1 a 3; «sólo la nota», el 1. Si Pablo elige otra opción, se
+revierten las fuentes de los commits sobrantes y se regenera (los generados no revierten limpio).
+
+**RED** (`/mnt/project-files/qa/predeploy_redteam/Z10_Z11_RED.txt`, sobre el dist de 583e8c1): las
+cuatro comprobaciones fallan; la primera toma, 383 a 561 px bajo la barra en 390 × 844, 276 a
+398 px en 430 × 932 y 10 px en 820 × 1000 (planes B y D); ningún plan tenía nota plegada. **GREEN** (`Z10_Z11_GREEN.txt`): las 82
+comprobaciones de `field_card_qa` pasan con Inter y con la fuente que probablemente usa CI (DejaVu
+Sans, emulada con fontconfig); margen del peor caso sobre la barra en 390 × 844, 5 px con DejaVu (plan C, día) y 33 px con Inter; en 430 × 932, 121 y 160 px. Ningún texto de la tarjeta queda cortado en ningún plan (`V18_GREEN.txt`).
+
+Compromisos:
+
+- Pantalla de noche y no apagar quedan a un toque más; la noche se recuerda al recargar.
+- El resumen de cada nota está escrito a mano: si cambia la nota, hay que reescribirlo. La prueba
+  unitaria exige que exista, que tenga 40 caracteres o menos y que la tarjeta guarde la nota entera,
+  pero no puede saber si el resumen sigue diciendo lo mismo que la nota.
+- En pantallas estrechas la pista de «Opciones» ocupa dos líneas (dentro de los 44 px de la fila).
+- Etiquetas al lado: Baymard (2013) recomienda etiquetas encima en formularios móviles porque al lado
+  estrechan el campo; aquí son botones, pero a 375 px los seis del plan quedan en 44 px, el mínimo.
+- «Con quién» ocupa dos líneas en su columna; su fila lleva 2 px más arriba.
+- Quien ve la pantalla pierde los títulos «Luz en Lima» y «Tomas»; sin JavaScript «Lima» ya no se ve
+  en el teléfono.
+- La barra del diálogo dice «aquí» en vez de «en este dispositivo».
+- Imprimir la nota entera necesita `::details-content` (Chrome 131+, Safari 18.4+).
+- 390 × 844 es el viewport CSS: en un iPhone real las barras de Safari, o la muesca y la barra de
+  inicio de la app instalada, ocupan parte; puede hacer falta desplazar un poco. A 320 y 360 px la
+  lista sigue empezando más abajo.
+- El margen de 5 px con DejaVu es justo; si CI falla en Z10, el siguiente paso es llevar la ubicación
+  del plan dentro de la nota plegada (unos 26 px).
+
+Hipótesis de arreglo que fallaron e investigación (regla de escalada). La investigación se hizo antes
+del cierre, no entre cada intento; lo dejo dicho:
+
+- El bloque de teléfono no surtía efecto: estaba antes de reglas de igual especificidad. Fuente:
+  [MDN, cascada](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade) (a igual
+  especificidad gana el orden de aparición; `@media` no suma especificidad). Movido antes de
+  `@media(min-width:900px)`.
+- Z04 seguía fallando tras subir el margen de los grupos: medía el título «Tomas», oculto en una caja
+  de 1 px, como el texto de arriba, y «Con quién» en dos líneas quedaba a 15 px de la fila de arriba
+  frente a 8 px de sus botones. Fuente: [WebAIM, contenido invisible](https://webaim.org/techniques/css/invisiblecontent/)
+  (la técnica deja una caja de 1 × 1 px). La comprobación salta cajas de 1 px o menos; «Con quién»
+  lleva 2 px más. Predicción cumplida: 17 frente a 8.
+- La primera versión de Z11 cortaba la primera frase con «…». La suite de publicación falló en V18
+  (ningún texto cortado con puntos suspensivos) a 320 px, y una sonda halló texto cortado en 32 de 36
+  casos (seis planes, tres anchos, con y sin JavaScript; `V18_RED.txt`). Fuente: [WCAG 2.2,
+  Understanding 1.4.10](https://www.w3.org/WAI/WCAG22/Understanding/reflow): truncar pasa si un
+  mecanismo de la página revela el contenido, así que WCAG probablemente lo aceptaría; V18 es más
+  estricta. Hipótesis nueva: un resumen escrito por plan que quepa en una línea a 390 px y se parta,
+  sin cortarse, debajo. Predicción cumplida: 0 de 36 con ambas fuentes (`V18_GREEN.txt`). La nueva
+  comprobación de `field_card_qa` cubre todos los planes a 320 y 390 px.
+- Z11 contaba líneas en franjas de 4 px y falló con DejaVu sin JavaScript (2 líneas en B y E): la caja
+  y su texto empiezan con 1 px de diferencia y cruzaban una franja. Fuente: [MDN, Range.getClientRects](https://developer.mozilla.org/en-US/docs/Web/API/Range/getClientRects)
+  (suma los rectángulos de los elementos del rango, no sólo los del texto). Ahora una línea nueva
+  empieza a más de 8 px; con la nota forzada a partirse la comprobación falla (3 líneas) en ambas
+  fuentes, y pasa sin forzar (`Z11_linecount_REDGREEN.txt`).
+- Etiquetas al lado: [Baymard, posición de la etiqueta en móvil](https://baymard.com/research-articles/mobile-form-usability-label-position)
+  (2013, campos de texto); [NN/g, revelación progresiva](https://www.nngroup.com/articles/progressive-disclosure/)
+  para «Opciones» y la nota plegada.
+
+| Comando | Salida | Resumen |
+|---|---|---|
+| comprobaciones Z10 y Z11 sobre el dist de 583e8c1 y de 43ce424 | 1 y 0 | `Z10_Z11_RED.txt` (4 de 4 fallan), `Z10_Z11_GREEN.txt` (0 de 4, con Inter y con DejaVu) |
+| sonda V18 (texto cortado, seis planes, 320/360/390 px, con y sin JavaScript) | 1 y 0 | `V18_RED.txt` 32 de 36; `V18_GREEN.txt` 0 de 36 con ambas fuentes |
+| `pytest tests/test_field_card.py -k z11` antes y después de regenerar | 1 y 0 | `Z11_unit_REDGREEN.txt` |
+| sonda de conteo de líneas (normal y forzada a partirse) | 0 | `Z11_linecount_REDGREEN.txt`: 1 línea, y 3 forzada, en ambas fuentes |
+| `field_card_qa.py` | 0 | 82 comprobaciones, 105 s; también 82 de 82 con DejaVu emulada |
+| `visual_resource_audit.py`, `optics_accessibility_qa.py`, `axe_accessibility_qa.py` | 0, 0, 0 | 8 s, 66 s, 53 s |
+| `browser_release_qa.py` | 0 | 796 comprobaciones, 1892 s; la primera pasada, sobre la versión con «…», falló en V18 a 320 px (salida 1, 71 s) |
+| `perf_budget_qa.py` | 0 | 138 comprobaciones, 718 s, host no más lento que el de referencia de Lighthouse |
+| `pytest -q` | 0 | 1131 pasan, 1 omitida |
+| `pytest tests/architecture -q` | 0 | 350 pasan, 1 omitida |
+| `verify_architecture.py`, `verify_release.py`, `ruff … C901` a 10 | 0, 0, 0 | `checks_failed: []` dos veces, limpio |
+
+Los seis informes de navegador se generaron sobre 43ce424 sin cambios locales (no «+dirty»). Evidencia
+en `/mnt/project-files/qa/predeploy_redteam/` y su `RED_TEAM.md` (sección «Round 22»).

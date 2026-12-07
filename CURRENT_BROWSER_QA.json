@@ -1442,7 +1442,7 @@
           "verdict": "✓ Aprobada",
           "done": "✓ Aprobada",
           "title": "A · 1/10 · Mucha Profundidad de Campo",
-          "focus": "run-prev",
+          "focus": "BODY",
           "checked": [
             "run-s=ok",
             "run-e=ok",
@@ -4272,7 +4272,7 @@
       "detail": {
         "path": "/index.html",
         "rules": [
-          1579
+          1599
         ]
       }
     },
@@ -4282,8 +4282,8 @@
       "detail": [
         "Sin conexión: el plan C no se guardó en este teléfono, así que se abrió la portada.\n\nCada página que abres con señal queda guardada aquí; «Guardar planes y diagramas», en la tarjeta de campo, guarda todos los planes de una vez.\n\nVolver a intentar\nAbrir la tarjeta de campo",
         [
-          "http://127.0.0.1:37063/plans/plan_c.html",
-          "http://127.0.0.1:37063/field_card.html"
+          "http://127.0.0.1:43693/plans/plan_c.html",
+          "http://127.0.0.1:43693/field_card.html"
         ]
       ]
     },
@@ -4304,7 +4304,7 @@
       "detail": {
         "path": "/index.html",
         "rules": [
-          1579
+          1599
         ]
       }
     },
@@ -4314,8 +4314,8 @@
       "detail": [
         "Sin conexión: la página «wiki-tecnicas» no se guardó en este teléfono, así que se abrió la portada.\n\nCada página que abres con señal queda guardada aquí; «Guardar planes y diagramas», en la tarjeta de campo, guarda todos los planes de una vez.\n\nVolver a intentar\nAbrir la tarjeta de campo",
         [
-          "http://127.0.0.1:37063/challenges/arquitectura-en-foco/wiki-tecnicas.html",
-          "http://127.0.0.1:37063/field_card.html"
+          "http://127.0.0.1:43693/challenges/arquitectura-en-foco/wiki-tecnicas.html",
+          "http://127.0.0.1:43693/field_card.html"
         ]
       ]
     },
@@ -4334,24 +4334,24 @@
       "name": "error log: a thrown error and a rejected promise send no request",
       "pass": true,
       "detail": [
-        "GET http://127.0.0.1:39919/",
-        "GET http://127.0.0.1:39919/assets/hosted.css?v=23d444e1bb5d",
-        "GET http://127.0.0.1:39919/data/plans_embedded.js?v=47d12ed2c528",
-        "GET http://127.0.0.1:39919/assets/app-icon.svg"
+        "GET http://127.0.0.1:37423/",
+        "GET http://127.0.0.1:37423/assets/hosted.css?v=ff950fc445fd",
+        "GET http://127.0.0.1:37423/data/plans_embedded.js?v=09f3e8994298",
+        "GET http://127.0.0.1:37423/assets/app-icon.svg"
       ]
     },
     {
       "name": "error log: the home page lists both, with the page they came from",
       "pass": true,
       "detail": [
-        "1 vez · 2026-11-21 19:51Z · Promesa rechazada · promesa de prueba · en /plans/plan_b.html",
-        "1 vez · 2026-11-21 19:51Z · Error · Uncaught Error: prueba del registro https://example.org/a · :1:23 · en /plans/plan_b.html"
+        "1 vez · 2026-12-07 15:38Z · Promesa rechazada · promesa de prueba · en /plans/plan_b.html",
+        "1 vez · 2026-12-07 15:38Z · Error · Uncaught Error: prueba del registro https://example.org/a · :1:23 · en /plans/plan_b.html"
       ]
     },
     {
       "name": "error log: no query string, fragment or browser identity is kept",
       "pass": true,
-      "detail": "[{\"kind\":\"promesa\",\"message\":\"promesa de prueba\",\"where\":\"\",\"page\":\"/plans/plan_b.html\",\"count\":1,\"first\":\"2026-11-21T19:51Z\",\"last\":\"2026-11-21T19:51Z\"},{\"kind\":\"error\",\"message\":\"Uncaught Error: prueba del registro https://example.org/a\",\"where\":\":1:23\",\"page\":\"/plans/plan_b.html\",\"count\":1,\"first\":\"2026-11-21T19:51Z\",\"last\":\"2026-11-21T19:51Z\"}]"
+      "detail": "[{\"kind\":\"promesa\",\"message\":\"promesa de prueba\",\"where\":\"\",\"page\":\"/plans/plan_b.html\",\"count\":1,\"first\":\"2026-12-07T15:38Z\",\"last\":\"2026-12-07T15:38Z\"},{\"kind\":\"error\",\"message\":\"Uncaught Error: prueba del registro https://example.org/a\",\"where\":\":1:23\",\"page\":\"/plans/plan_b.html\",\"count\":1,\"first\":\"2026-12-07T15:38Z\",\"last\":\"2026-12-07T15:38Z\"}]"
     },
     {
       "name": "error log: the report link carries the log to a new GitHub issue",
@@ -4371,7 +4371,7 @@
       "pass": true,
       "detail": [
         "Selecciona y copia el texto",
-        "1 vez · 2026-11-21 19:51Z · Promesa rechazada · promesa de prueba · en /plans/pl"
+        "1 vez · 2026-12-07 15:38Z · Promesa rechazada · promesa de prueba · en /plans/pl"
       ]
     },
     {
@@ -5038,13 +5038,13 @@
       "detail": {}
     }
   ],
-  "audited_at": "2026-11-21T20:20:10.941517+00:00",
-  "audited_commit": "e4562e66b0a8ec5e40f5c26799323a78449985eb",
+  "audited_at": "2026-12-07T16:07:16.495522+00:00",
+  "audited_commit": "43ce424cd676da0f7738e5d969c1f58bf6be8251",
   "audited_artifacts": {
-    "data/plans.json": "0f9ffcbe6cf20ea6fefba1fe9a9f54d6fdf9f7314ac593372e64b946b6944211",
+    "data/plans.json": "f3e6733d6845131d312974992ea96e1952115a8f039771776e2d21a01a245d03",
     "dist/canon6d_sota_hosted/404.html": "c9e6e0690f38ab19c39d3bd822e8effb5730372fb335bc728a22dcbe7745faae",
-    "dist/canon6d_sota_hosted/FocalRuta_STANDALONE.html": "dfe343426312a96ba52da582a14008761ac2fa58035405a3c3cab26b0c317cf6",
-    "dist/canon6d_sota_hosted/assets/hosted.css": "23d444e1bb5d5268366f1b8bfcd37ded60cd2d6c793e592e5df510a40662d346",
+    "dist/canon6d_sota_hosted/FocalRuta_STANDALONE.html": "80f9344298eca0bc28f9aa2db9b5116a07e9abfb87cb88a7b4bf43927d82c599",
+    "dist/canon6d_sota_hosted/assets/hosted.css": "ff950fc445fdbdb40ad82e610f7b1b0cd7b91f7c404dd284472d07a82fa4d96e",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/field-card.html": "6db45a6a235f773bee9b7b5f2b92a91d1f0804692fae7787d9b7cd16c4d84bf5",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/index.html": "dac72eae56af9b7c9e42093781d5592ce70b99efb413cf652b3fa31959b49fa9",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/iphone-maps.html": "de4a2bd8e31ec946c57507e98b67160571d5030e9fd738beef70ae121e69bc5d",
@@ -5074,22 +5074,22 @@
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/maps/san-isidro-tour-3.html": "581cbe4cb01c74bb8af1bfb9ea5b8d27e1e927be9b88011d1e943eb26ad3e01c",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/maps/santiago-de-surco.html": "a7eddcf8e0a3cb99d803d72329bad2a16c5a64025e6664c209370c91545e868b",
     "dist/canon6d_sota_hosted/challenges/arquitectura-en-foco/wiki-tecnicas.html": "2be9f010f8df17cc7cfd4c7e59c809ac970ae9d974558e1f17d100825f65b3a1",
-    "dist/canon6d_sota_hosted/field_card.html": "b679904edb1c83847883c98ebf0e0a1718af562bda58400f5eeaf35385478bf6",
-    "dist/canon6d_sota_hosted/index.html": "9aa76a21c7465711dbd2b22d2eebe90e3f4acb4039c97b02b3cf988c3862b4c3",
-    "dist/canon6d_sota_hosted/plans/plan_a.html": "9f60bf6419cac64dd38536837153857d08b56f3745b0b078b656a446450b7a1b",
-    "dist/canon6d_sota_hosted/plans/plan_b.html": "efab9fed1648057630ad46433367ea37ddf581495a0c3d5853045de9022e4894",
-    "dist/canon6d_sota_hosted/plans/plan_c.html": "e5c603afa1bbf5e018f85cf2a97cb8b72b6ae9947919363f5668bc85832c2b43",
-    "dist/canon6d_sota_hosted/plans/plan_d.html": "06249dd8028e04d9d1984b2c89d918d1370631529488213aa07c1d08d6192b48",
-    "dist/canon6d_sota_hosted/plans/plan_e.html": "5cd15181ff802589eb5a73f2c5d74371ca4a1365e03c98595c32f10b9ab237d9",
-    "dist/canon6d_sota_hosted/plans/plan_f.html": "e5bc09778c11e58841a7e2a752d8fb330fe233402b9d861905b645edd8068919",
-    "dist/canon6d_sota_hosted/sw.js": "6d67ff724f366b3a14f07a47c9d1a5f1f4a0fbd6f5a5ef8744b8881536f78eaf",
-    "field_card.html": "b679904edb1c83847883c98ebf0e0a1718af562bda58400f5eeaf35385478bf6",
-    "index.html": "dfe343426312a96ba52da582a14008761ac2fa58035405a3c3cab26b0c317cf6",
-    "plans/plan_a.html": "a902d18dce184c90851748194c0a9e4bc2fe71685831b12b1462b37988ad9dd6",
-    "plans/plan_b.html": "7275339c3cdee6956f9511717032763f6e23a2297054a847a69e78cbfa7bf48b",
-    "plans/plan_c.html": "83689a9b1672bf4f2811087e463c3f8849fd35ce89d650c184e1bb3c50b53823",
-    "plans/plan_d.html": "95c75cb4dbe9e6f546bea695a5239e5dff0aff2c1e3e6df15ec9fc4caa773656",
-    "plans/plan_e.html": "2be90ea093d2571272eb08b49e3e6c872cd688a27f56843069394e03237b850f",
-    "plans/plan_f.html": "80daa646cc8b94296c8f907608e24a0d5290eab3b4969f6b545d648fb17e145e"
+    "dist/canon6d_sota_hosted/field_card.html": "a244646e7068d6a4374e5d60c36acd71ba0f0ecb2fdcc1d157b2b2d57ec06e1c",
+    "dist/canon6d_sota_hosted/index.html": "770ad8626666e988531c3c09123da816b618e82d8931cfdee6405912e9258284",
+    "dist/canon6d_sota_hosted/plans/plan_a.html": "62f21b6de28cc70a3a2324e9810adde1ec1f4943764da7c060aa601bbdf3ab88",
+    "dist/canon6d_sota_hosted/plans/plan_b.html": "8acf615cb3bb5abed8b8607bc75af3953b5dcbc6937ea39d6992bf0b6567e840",
+    "dist/canon6d_sota_hosted/plans/plan_c.html": "4c5a439faa98acc6fc38950b3f78fe4ee9ff3d6a3b4cf9767ecfe87ea098366c",
+    "dist/canon6d_sota_hosted/plans/plan_d.html": "5f29c5696e186b9a26ce74c3745eb9c438ac9a5f8af3a9aa1300862025bd5230",
+    "dist/canon6d_sota_hosted/plans/plan_e.html": "73643b44850de099cf46f9f54dcf6c29d96b45009d87df54a310d6b1db2a5745",
+    "dist/canon6d_sota_hosted/plans/plan_f.html": "b0930728c9d9833693a6e5dfc118a25721e006217016476cefe0d5040f0c9885",
+    "dist/canon6d_sota_hosted/sw.js": "cdfd26f8b795199b062dea02de1963516c45b11088f96cf653b9f317c4161e19",
+    "field_card.html": "a244646e7068d6a4374e5d60c36acd71ba0f0ecb2fdcc1d157b2b2d57ec06e1c",
+    "index.html": "80f9344298eca0bc28f9aa2db9b5116a07e9abfb87cb88a7b4bf43927d82c599",
+    "plans/plan_a.html": "c75ecfbb5c048f59f446c5b9e8e40c030eda54189508ba7ff9978ba879d9f4d3",
+    "plans/plan_b.html": "e905e5e6da7d2243af178629a0d80a4275e0d81f02794f3f1834935dbb1676af",
+    "plans/plan_c.html": "86a0859872531df3a29acd97023ead29b593f5206b96a5648d0558c5c5cd1025",
+    "plans/plan_d.html": "142f096c9dd3da72b54bd75f9d0291cb61a191e06e404bbfd583a3e125d8eb49",
+    "plans/plan_e.html": "f27474e7b3edd296746d46f5903359b8273b4d922c9ab1c3ddddaca5547aa704",
+    "plans/plan_f.html": "15e4a2dabc30925ca8744f32d0a3fe1c1206743335e798bc7b7083fa96ecdb07"
   }
 }
