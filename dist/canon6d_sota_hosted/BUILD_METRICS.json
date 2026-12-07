@@ -1,10 +1,10 @@
 {
-  "hosted_html_bytes": 467522,
-  "standalone_html_bytes": 15651723,
+  "hosted_html_bytes": 467520,
+  "standalone_html_bytes": 15651719,
   "css_bytes": 162467,
-  "data_js_bytes": 127500,
+  "data_js_bytes": 127498,
   "diagram_count": 131,
   "diagram_webp_bytes": 10840172,
-  "hosted_html_sha256": "770ad8626666e988531c3c09123da816b618e82d8931cfdee6405912e9258284",
-  "standalone_sha256": "80f9344298eca0bc28f9aa2db9b5116a07e9abfb87cb88a7b4bf43927d82c599"
+  "hosted_html_sha256": "751110127708b29563b958a0e195d916e6991a52d1bdb357ce171d046ad9a196",
+  "standalone_sha256": "4e5ad586d33d8be5c93a1982ec02ee8920a8e84367c051d026cb8dfb61ecbc40"
 }
