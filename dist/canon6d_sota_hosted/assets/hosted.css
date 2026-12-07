@@ -5088,7 +5088,8 @@ html:not(.fc-js) .fc-o-date,html:not(.fc-can-ics) .fc-o-ics{display:none}
 /* The home page pads every summary 10 px; the card's own rows keep theirs, so the dialog matches the card. */
 .fc-app :is(.fc-opts,.fc-access) summary{padding-block:0}
 
-.fc-listhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:16px}.fc-listhead .fc-intro{flex:1 1 22rem}
+.fc-listhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:12px}.fc-listhead .fc-intro{flex:1 1 22rem}
+.fc-listfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.fc-listfoot .fc-intro{flex:1 1 16rem;margin:0}
 .fc-reset{flex:0 0 auto;min-height:44px;padding:0 12px;border:1.5px solid var(--fc-line);border-radius:12px;background:var(--fc-card);color:var(--fc-ink);font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;font-variant-numeric:inherit;cursor:pointer}
 .fc-shots{list-style:none;padding:0;margin-top:10px}
 .fc-shot{display:none;position:relative;margin:0 0 10px;padding:12px;border:1.5px solid var(--fc-line);border-radius:14px;background:var(--fc-card)}
@@ -5158,7 +5159,7 @@ html:not(.fc-js) .fc-o-date,html:not(.fc-can-ics) .fc-o-ics{display:none}
 @media(min-width:620px){.fc-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.fc-app{padding-bottom:32px}.fc-tabs{position:sticky;top:0;bottom:auto;margin-top:12px;border:1.5px solid var(--fc-line);border-radius:14px}.fc-next{bottom:24px;right:24px}}
 @media(prefers-reduced-motion:reduce){.fc-app *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media print{@page{size:A4;margin:10mm}.fc-access summary::after{display:none}.fc-access::details-content{content-visibility:visible}.fc-app{max-width:none;padding:0;background:#fff;color:#000;font-size:10pt}.fc-tabs,.fc-next,.fc-opts,.fc-group,.fc-listhead,.fc-more,.fc-check-wrap,.fc-note{display:none!important}.fc-hero{background:#fff;color:#000;border:1px solid #000;padding:6pt}.fc-hero *{color:#000!important}.fc-shots{columns:2;column-gap:8pt}.fc-shot{break-inside:avoid;padding:5pt;margin-bottom:5pt;border-radius:4pt;content-visibility:visible}.fc-name{padding-right:0;font-size:10pt}.fc-v-exposure{font-size:13pt}.fc-v-note,.fc-light,.fc-geo,.fc-who{font-size:8.5pt}}
+@media print{@page{size:A4;margin:10mm}.fc-access summary::after{display:none}.fc-access::details-content{content-visibility:visible}.fc-app{max-width:none;padding:0;background:#fff;color:#000;font-size:10pt}.fc-tabs,.fc-next,.fc-opts,.fc-group,.fc-listhead,.fc-listfoot,.fc-more,.fc-check-wrap,.fc-note{display:none!important}.fc-hero{background:#fff;color:#000;border:1px solid #000;padding:6pt}.fc-hero *{color:#000!important}.fc-shots{columns:2;column-gap:8pt}.fc-shot{break-inside:avoid;padding:5pt;margin-bottom:5pt;border-radius:4pt;content-visibility:visible}.fc-name{padding-right:0;font-size:10pt}.fc-v-exposure{font-size:13pt}.fc-v-note,.fc-light,.fc-geo,.fc-who{font-size:8.5pt}}
 /* W10: the ND and hyperfocal tables scroll inside their box on a narrow phone, never the page. */
 .fc-tablewrap{overflow-x:auto;margin-top:8px;border:1px solid var(--fc-line);border-radius:12px;background:var(--fc-card)}
 .fc-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.3;font-variant-numeric:tabular-nums}

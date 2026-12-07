@@ -400,11 +400,14 @@ def panel(tab: str, title: str, intro: str, body: str) -> str:
 
 def shots_panel() -> str:
     cards = "".join(shot_card(plan, shot) for plan in DATA["plans"] for shot in plan["shots"])
-    head = ('<div class="fc-listhead"><p class="fc-intro">Marca cada toma sólo después de revisarla al 100\u00a0%. '
-            'Los valores son los del plan para esa luz.</p><button type="button" id="fc-reset" class="fc-reset">Reiniciar esta lista</button></div>'
+    # Z10: one line above the list, so the first shot reaches a phone's first screen; the note on the
+    # values and the reset button, used once per outing, follow the list.
+    head = ('<div class="fc-listhead"><p class="fc-intro">Marca cada toma sólo tras revisarla al 100\u00a0%.</p></div>'
             '<p id="fc-status" class="fc-sr" role="status"></p>')
+    foot = ('<div class="fc-listfoot"><p class="fc-intro">Los valores son los del plan para esa luz.</p>'
+            '<button type="button" id="fc-reset" class="fc-reset">Reiniciar esta lista</button></div>')
     return (f'<section class="fc-panel fc-panel-shots" aria-labelledby="fc-h-shots"><h2 id="fc-h-shots">Tomas</h2>'
-            f'{controls()}{head}<ol class="fc-shots">{cards}</ol>'
+            f'{controls()}{head}<ol class="fc-shots">{cards}</ol>{foot}'
             '<p class="fc-note"><b>Regla maestra:</b> poca profundidad de campo depende de la apertura, la focal, la distancia al sujeto '
             'y la del sujeto al fondo. Alejar el fondo suele cambiar la foto más que abrir un tercio de paso.</p></section>')
 
