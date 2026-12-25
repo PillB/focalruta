@@ -46,7 +46,7 @@ RESCUE = [
     ("👻", "El fantasma queda muy tenue", "Pide a la persona que cruce más despacio o que se detenga un instante. Si sale sólida, que se mueva más."),
     ("🌟", "Las luces se queman", "Baja a ISO 100 primero. Después cambia lo que no hace el efecto: con poca profundidad, acorta hasta 1/4000 s y luego pon un ND de 2–3 pasos o busca sombra; para congelar, cierra el diafragma; en tomas de segundos, cierra hasta f/11 y pon un ND más fuerte, porque más allá la difracción ablanda."),
     ("🔭", "El efecto zoom no traza rayos", "Busca luces o patrones con contraste, expón de 1\" a 4\" y gira el anillo de 35 a 80 mm durante toda la exposición, sin mover el trípode."),
-    ("▰", "De noche la foto vibra", "Trípode firme, retardo de 2 s o disparador remoto, y no toques la cámara. Revisa la nitidez al 100 % antes de seguir."),
+    ("▰", "De noche la foto vibra", "Trípode firme, retardo de 2 s o disparador remoto, y no toques la cámara. Revisa la nitidez al 100\u00a0% antes de seguir."),
     ("⬛", "Con el ND la foto falla", "Compón, enfoca y pasa a MF antes de enroscar el filtro: con un ND de 10 pasos el visor queda negro y el AF no ve. Pon la tapa del ocular que va en la correa: la luz que entra por el visor altera la exposición."),
 ]
 COMPOSITION = [
@@ -71,7 +71,7 @@ BEFORE_LEAVING = [
     ("RAW", "Archivo", "RAW, tarjeta con espacio, batería cargada y objetivo limpio."),
     ("AF", "Enfoque", "Sujeto quieto: AF ONE SHOT. Acción: AF AI SERVO y punto central."),
     ("▰", "Soporte", "A pulso: 1 entre el doble de la focal (1/100 s con el 50 mm, 1/160 s con el 85 mm); el estabilizador del 35 mm permite ≈3 pasos más lento si nada se mueve. Desde 0\"5: trípode y retardo de 2 s o remoto."),
-    ("100 %", "Revisión", "Acción: ojos y patas. Profundidad: primer plano y fondo. Noche: altas luces."),
+    ("100\u00a0%", "Revisión", "Acción: ojos y patas. Profundidad: primer plano y fondo. Noche: altas luces."),
     ("🐶", "Perro", "Correa y trayectoria segura; nunca junto a una calzada con tráfico."),
     ("▟", "Exposición", "Histograma RGB y altas luces en la primera foto de cada luz nueva y después de cada serie. Salen de la vista previa JPEG: con estilo Neutro se acercan al RAW, que guarda ≈⅓–⅔ de paso más."),
     ("🌙", "De noche", "Ve acompañado, con una bolsa pequeña y el teléfono aparte; elige puntos iluminados con gente y no dejes el trípode solo."),
@@ -276,7 +276,7 @@ def hyperfocal_table() -> str:
         rows += f'<tr><th scope="row">f/{n:g}</th>{"".join(cells)}</tr>'
     return ('<div class="fc-tablewrap"><table class="fc-table"><caption>Hiperfocal: enfoca a esta distancia y queda nítido desde la mitad hasta el infinito</caption>'
             f'<thead><tr><th scope="col">Diafragma</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-            '<p class="fc-table-note">Para una copia normal (círculo de confusión de 0.03 mm). Si vas a revisar al 100 % o a recortar, '
+            '<p class="fc-table-note">Para una copia normal (círculo de confusión de 0.03 mm). Si vas a revisar al 100\u00a0% o a recortar, '
             'enfoca al doble de la distancia de la tabla. f/16 ya ablanda por difracción en la 6D: úsalo sólo si necesitas esa profundidad. '
             'El zoom 35–80 mm a 35 o 50 mm usa la columna de esa focal.</p>')
 
@@ -358,19 +358,34 @@ def sun_strip() -> str:
         f'<ul class="fc-sun-slots">{chips_html}</ul>'
         '<p id="fc-now" class="fc-now" aria-live="polite"><span class="fc-nojs">Con JavaScript verás la hora de cada luz para hoy. '
         'Día: del amanecer a una hora antes de la puesta. Tarde: la última hora de sol y la hora azul. Noche: desde que termina la hora azul.</span></p>'
+        # Z10: the date, the screens and the calendar are set once per outing, so they wait behind one row
+        # and the first screen goes to the light, the choices and the first shot. The row names only
+        # what works here: the date needs the script, the calendar file a Blob URL.
+        '<details class="fc-opts"><summary>Opciones<span class="fc-opts-list"><span class="fc-o-date"> · fecha</span> · pantalla'
+        '<span class="fc-o-ics"> · calendario</span></span></summary>'
         '<div class="fc-tools"><label class="fc-date">Otro día <input id="fc-date" type="date"></label>'
         '<label class="fc-toggle"><input id="fc-night" type="checkbox"> Pantalla de noche</label>'
         '<label class="fc-toggle fc-wake"><input id="fc-awake" type="checkbox"> No apagar la pantalla</label>'
-        '<button type="button" id="fc-ics" class="fc-toggle fc-ics"><span aria-hidden="true">📅</span> Añadir al calendario</button></div></section>'
+        '<button type="button" id="fc-ics" class="fc-toggle fc-ics"><span aria-hidden="true">📅</span> Añadir al calendario</button></div></details></section>'
     )
+
+
+# Z11: the access note reads as one line, a short summary written for each plan, and opens to the
+# whole note. Three of four blind raters of 21 Nov 2026 saw a phone's first screen spent on settings
+# and this note; it matters once per place, the shots every time. A <details> opens without
+# JavaScript. The summary is written, not cut: V18 allows no text cut with an ellipsis.
+def access_note(plan: dict) -> str:
+    return (f'<details class="fc-access"><summary><span class="fc-access-k">Acceso:</span> '
+            f'<span class="fc-access-gist">{esc(plan["access_gist"])}</span></summary>'
+            f'<p>{esc(plan["access"])}</p></details>')
 
 
 def controls() -> str:
     plans = DATA["plans"]
     plan_options = [(p["id"], f'<b>{plan_letter(p)}</b>', p["name"]) for p in plans]
-    names = "".join(f'<p class="fc-plan-name" data-plan="{p["id"]}" data-name="Plan {plan_letter(p)} · {esc(p["name"])}" '
-                    f'data-location="{esc(p["location"])}"><b>Plan {plan_letter(p)}</b> · {esc(p["name"])}<br><small>{esc(p["location"])}</small>'
-                    f'<br><small>Acceso: {esc(p["access"])}</small></p>' for p in plans)
+    names = "".join(f'<div class="fc-plan-name" data-plan="{p["id"]}" data-name="Plan {plan_letter(p)} · {esc(p["name"])}" '
+                    f'data-location="{esc(p["location"])}"><p><b>Plan {plan_letter(p)}</b> · {esc(p["name"])}<br><small>{esc(p["location"])}</small></p>'
+                    f'{access_note(p)}</div>' for p in plans)
     slot_options = [(slot, f'<span aria-hidden="true">{icon}</span> {name}', "") for slot, name, icon in SLOTS]
     subject_options = [(key, name, "") for key, name in SUBJECTS]
     return (radio_group("fc-plan", "Plan", plan_options, "fc-plans") + names +
@@ -385,11 +400,14 @@ def panel(tab: str, title: str, intro: str, body: str) -> str:
 
 def shots_panel() -> str:
     cards = "".join(shot_card(plan, shot) for plan in DATA["plans"] for shot in plan["shots"])
-    head = ('<div class="fc-listhead"><p class="fc-intro">Marca cada toma sólo después de revisarla al 100 %. '
-            'Los valores son los del plan para esa luz.</p><button type="button" id="fc-reset" class="fc-reset">Reiniciar esta lista</button></div>'
+    # Z10: one line above the list, so the first shot reaches a phone's first screen; the note on the
+    # values and the reset button, used once per outing, follow the list.
+    head = ('<div class="fc-listhead"><p class="fc-intro">Marca cada toma sólo tras revisarla al 100\u00a0%.</p></div>'
             '<p id="fc-status" class="fc-sr" role="status"></p>')
+    foot = ('<div class="fc-listfoot"><p class="fc-intro">Los valores son los del plan para esa luz.</p>'
+            '<button type="button" id="fc-reset" class="fc-reset">Reiniciar esta lista</button></div>')
     return (f'<section class="fc-panel fc-panel-shots" aria-labelledby="fc-h-shots"><h2 id="fc-h-shots">Tomas</h2>'
-            f'{controls()}{head}<ol class="fc-shots">{cards}</ol>'
+            f'{controls()}{head}<ol class="fc-shots">{cards}</ol>{foot}'
             '<p class="fc-note"><b>Regla maestra:</b> poca profundidad de campo depende de la apertura, la focal, la distancia al sujeto '
             'y la del sujeto al fondo. Alejar el fondo suele cambiar la foto más que abrir un tercio de paso.</p></section>')
 
@@ -451,7 +469,10 @@ def card_css() -> str:
     return CSS_FILE.read_text(encoding="utf-8").replace("/* VISIBILITY_RULES */", visibility_rules())
 
 
-PAGE_CSS = """html{-webkit-text-size-adjust:100%}body{margin:0;background:#f4f1e9}body:has(#fc-night:checked){background:#000}body:has(#fc-night:checked) .fc-page-top a{color:#ff6b5e}
+# Z06: the section bar sits fixed at the bottom below 900 px and sticky at the top from there,
+# so the page keeps that strip clear when it scrolls a focused control into view (WCAG 2.4.11).
+# field_card.js sets --fc-pad from the bar's measured height; 80 px stands in without it.
+PAGE_CSS = """html{-webkit-text-size-adjust:100%;scroll-padding-bottom:var(--fc-pad,calc(80px + env(safe-area-inset-bottom,0px)))}@media(min-width:900px){html{scroll-padding-bottom:0;scroll-padding-top:var(--fc-pad,80px)}}body{margin:0;background:#f4f1e9}body:has(#fc-night:checked){background:#000}body:has(#fc-night:checked) .fc-page-top a{color:#ff6b5e}
 .fc-page-top{max-width:760px;margin:0 auto;padding:12px 12px 0}.fc-page-top a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font:600 15px/1.2 system-ui,sans-serif;color:#0b1724}
 @media(prefers-color-scheme:dark){body{background:#0b1220}.fc-page-top a{color:#f1f5f9}}"""
 

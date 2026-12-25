@@ -109,6 +109,140 @@ def readability(page, label: str, root: str = "#field-card-app") -> None:
     check(f"{label}: every control at least 44 × 44 px", not tiny, tiny[:8])
 
 
+# Z04: a group's label (Plan, Luz, Con quién) belongs to the choices under it, so it sits
+# at least twice as far from what is above it as from its own choices (proximity). The blind
+# comparison of 21 Nov 2026 saw «LUZ» and «CON QUIÉN» touching the text above them: the
+# card's reset `.fc-app :is(…,fieldset){margin:0}` outranked `.fc-group{margin-top:14px}`.
+# Z10: from 375 px the label sits beside its choices; the gap to them is then the one across.
+# A heading hidden for all but screen readers (a 1 px box) is not the text above.
+GROUP_GAPS = """(root)=>[...document.querySelectorAll(root+' .fc-group')].filter(g=>g.offsetParent).map(g=>{
+const lg=g.querySelector('legend'),op=g.querySelector('.fc-options');let prev=g.previousElementSibling;
+const seen=e=>e.offsetParent&&e.getBoundingClientRect().height>1;
+while(prev&&!seen(prev))prev=prev.previousElementSibling;
+const L=lg.getBoundingClientRect(),O=op.getBoundingClientRect(),P=prev?prev.getBoundingClientRect():{bottom:-Infinity};
+const beside=O.top<L.bottom-1;
+return {legend:lg.textContent.trim(),beside,above:Math.round(L.top-P.bottom),below:Math.round(beside?O.left-L.right:O.top-L.bottom)}})"""
+
+
+def labels_sit_with_their_groups(page, label: str, root: str = "#field-card-app") -> None:
+    gaps = page.evaluate(GROUP_GAPS, root)
+    apart = [g for g in gaps if g["below"] < 0 or g["above"] < 2 * g["below"]]
+    check(f"{label}: each group's label sits with its choices, not with the text above", len(gaps) == 3 and not apart, gaps)
+
+
+# Z06: WCAG 2.2 SC 2.4.11 Focus Not Obscured. On a phone the section bar is fixed to the
+# bottom of the screen, so a control the keyboard focuses must land clear of it. A full run
+# on 21 Nov 2026 found the no-JavaScript card's «Noche» under the bar after picking a plan:
+# the page reserved no scroll padding for the bar, so focus did not scroll at all.
+UNDER_BAR = """(root)=>{const app=document.querySelector(root),bar=app.querySelector('.fc-tabs').getBoundingClientRect(),out=[];
+for(const el of app.querySelectorAll('input,button,a[href],select,textarea')){if(el.closest('.fc-tabs'))continue;
+const box=el.closest('label')||el;if(!box.checkVisibility())continue;el.focus();const r=box.getBoundingClientRect();
+if(r.height&&r.bottom>bar.top+1&&r.top<bar.bottom-1)out.push((el.name||el.id||el.tagName)+'='+(el.value||'')+' '+Math.round(r.top)+'-'+Math.round(r.bottom)+' bar '+Math.round(bar.top))}
+document.activeElement.blur();return out}"""
+
+
+def focus_clears_the_bar(page, label: str, root: str = "#field-card-app") -> None:
+    pick(page, "fc-plan", "plan_c", root)
+    hidden = page.evaluate(UNDER_BAR, root)
+    check(f"{label}: no focused control hides under the section bar", not hidden, hidden[:6])
+
+
+# Z08: on a phone the shot list's instructions use the column, not the strip beside the reset
+# button. Two of four blind raters of 21 Nov 2026 saw «Marca cada toma…» squeezed into four
+# narrow lines next to «Reiniciar esta lista».
+INTRO_SHARE = """(root)=>{const h=document.querySelector(root+' .fc-listhead'),i=h.querySelector('.fc-intro');
+return Math.round(100*i.getBoundingClientRect().width/h.getBoundingClientRect().width)}"""
+
+
+def instructions_use_the_column(page, label: str, root: str = "#field-card-app") -> None:
+    share = page.evaluate(INTRO_SHARE, root)
+    check(f"{label}: the shot list's instructions use the column's width", share >= 90, f"{share} % of the column")
+
+
+# Z10: in the field the card is opened to shoot. On a portrait screen 390 px wide or wider, the
+# chosen plan's first shot, its name and its exposure, shows on the first screen above the section
+# bar, on the card's page and in the home page's dialog. Three of four blind raters of 21 Nov 2026
+# saw a phone's first screen spent on date and screen controls, settings and the access note.
+# Smaller phones (320 × 640, 360 × 740) still start the list below, after the light and the choices.
+FIRST_SCREEN = """(root)=>{const app=document.querySelector(root),bar=app.querySelector('.fc-tabs').getBoundingClientRect();
+const slot=[...app.querySelectorAll('.fc-slot')].find(e=>e.checkVisibility());if(!slot)return null;
+const shot=slot.closest('.fc-shot'),floor=bar.top>innerHeight/2?bar.top:innerHeight;
+return {floor:Math.round(floor),name:Math.round(shot.querySelector('.fc-name').getBoundingClientRect().bottom),
+exposure:Math.round(slot.querySelector('.fc-v-exposure').getBoundingClientRect().bottom)}}"""
+SHOWN = "(root)=>[...document.querySelectorAll(root+' .fc-slot')].some(e=>e.checkVisibility())"
+FIRST_SCREEN_SIZES = tuple((w, h) for w, h in qa_matrix.REQUIRED_VIEWPORTS if 390 <= w < h)
+
+
+def first_screen(browser, base: str, size: tuple, where: str) -> dict:
+    """Where the first shot is, opened with each plan and light the card remembers from earlier that day."""
+    context = browser.new_context(viewport={"width": size[0], "height": size[1]}, is_mobile=size[0] < 900, has_touch=True)
+    page = context.new_page()
+    root = "#field-card-modal #field-card-app" if where == "dialog" else "#field-card-app"
+    seen = {}
+    for plan in DATA["plans"]:
+        for slot in ("day", "afternoon", "night"):
+            page.goto(base + ("field_card.html" if where == "page" else "index.html"), wait_until="load")
+            if where == "dialog":
+                page.evaluate("openFieldCard()")
+            page.wait_for_function(SHOWN, arg=root)
+            pick(page, "fc-plan", plan["id"], root)
+            pick(page, "fc-slot", slot, root)
+            page.reload(wait_until="load")
+            if where == "dialog":
+                page.evaluate("openFieldCard()")
+            page.wait_for_function(SHOWN, arg=root)
+            seen[f"{plan['id']} {slot}"] = page.evaluate(FIRST_SCREEN, root)
+    context.close()
+    return seen
+
+
+def first_shot_on_first_screen(browser, base: str) -> None:
+    below = {}
+    for size in FIRST_SCREEN_SIZES:
+        for where in ("page", "dialog"):
+            for plan, seen in first_screen(browser, base, size, where).items():
+                if not seen or seen["exposure"] > seen["floor"]:
+                    below[f"{where} {size[0]}x{size[1]} {plan}"] = seen
+    check("portrait screens 390 px wide and wider: the first shot's name and exposure show on the first screen, page and dialog",
+          not below, below)
+
+
+# Z11: the access note reads as one line, a summary written for the plan, that opens to the whole
+# note, with or without JavaScript; nothing is cut (V18) and nothing is lost: opened, the note is
+# the plan's in data/plans.json. A box and its text start up to 2 px apart; a new line starts a
+# whole line (17 px) lower, so tops more than 8 px apart are counted as lines.
+ACCESS = """(root)=>{const info=[...document.querySelectorAll(root+' .fc-plan-name')].find(e=>e.checkVisibility());
+const d=info&&[...info.querySelectorAll('details')].find(e=>/Acceso/.test(e.textContent));if(!d)return null;
+const s=d.querySelector('summary'),g=s.querySelector('.fc-access-gist'),r=document.createRange();r.selectNodeContents(s);
+const tops=[...r.getClientRects()].filter(x=>x.width>1).map(x=>x.top).sort((a,b)=>a-b);
+let lines=0,line=-1e9;for(const t of tops)if(t-line>8){lines++;line=t}
+const note=[...d.children].filter(e=>e!==s&&e.checkVisibility()).map(e=>e.innerText).join(' ');
+return {open:d.open,lines,cut:!g||g.scrollWidth>g.clientWidth+1,summary:s.innerText.replace(/\\s+/g,' ').trim(),note:note.replace(/\\s+/g,' ').trim()}}"""
+
+
+def access_wrong(plan: dict, closed, opened) -> bool:
+    if not closed or closed["open"] or closed["lines"] != 1 or closed["cut"] or closed["note"]:
+        return True
+    return not opened["open"] or opened["note"] != " ".join(plan["access"].split()) or not opened["summary"].startswith("Acceso: " + plan["access_gist"])
+
+
+def access_folds(page, label: str, root: str = "#field-card-app") -> None:
+    wrong = {}
+    for plan in DATA["plans"]:
+        pick(page, "fc-plan", plan["id"], root)
+        summary = page.locator(f"{root} .fc-plan-name[data-plan={plan['id']}] details summary")
+        closed = page.evaluate(ACCESS, root)
+        if closed:
+            summary.click()
+        opened = page.evaluate(ACCESS, root)
+        if access_wrong(plan, closed, opened):
+            wrong[plan["id"]] = {"closed": closed and {**closed, "note": closed["note"][:40]}, "opened": opened and {**opened, "note": opened["note"][:40]}}
+        if opened and opened["open"]:
+            summary.click()
+    pick(page, "fc-plan", DATA["plans"][0]["id"], root)
+    check(f"{label}: each plan's access note is one line that opens to the whole note", not wrong, wrong)
+
+
 def switching(page, label: str, root: str = "#field-card-app") -> None:
     """V02/V05: plan and light switch to that plan's exact settings."""
     pick(page, "fc-plan", "plan_c", root)
@@ -136,11 +270,18 @@ def thumb_zone(page, label: str) -> None:
     page.evaluate("window.scrollTo(0, 0)")
 
 
+def open_options(page, root: str = "#field-card-app") -> None:
+    """Z10: the date, the screens and the calendar wait behind the «Opciones» row."""
+    if not page.locator(f"{root} .fc-opts").evaluate("d => d.open"):
+        page.locator(f"{root} .fc-opts summary").click()
+
+
 def memory(page, label: str) -> None:
     """Save and reload: plan, light, ticks and the night screen survive."""
     pick(page, "fc-plan", "plan_c")
     pick(page, "fc-slot", "night")
     page.locator(".fc-slot[data-plan=plan_c][data-slot=night] .fc-check-wrap").first.click()
+    open_options(page)
     page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
     page.reload(wait_until="load")
     kept = [page.evaluate(CHOSEN, "fc-plan"), page.evaluate(CHOSEN, "fc-slot"),
@@ -152,6 +293,7 @@ def memory(page, label: str) -> None:
     page.locator("#fc-reset").click()
     page.locator("#fc-reset").click()
     check(f"{label}: reset clears this list after a second tap", page.locator("#fc-count").inner_text() == "0/10")
+    open_options(page)
     page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
 
 
@@ -176,6 +318,25 @@ def keyboard(page, label: str) -> None:
     check(f"{label}: arrow keys move between plans with a visible focus ring",
           page.evaluate(CHOSEN, "fc-plan") == "plan_b" and outline[0] != "none" and outline[1] >= 2, outline)
     pick(page, "fc-plan", "plan_a")
+
+
+# V18 for every plan, not only the one the card opens with: the release suite checks the card as
+# it opens, so a later plan's access line, or a control shown only after a tap, would escape it.
+def nothing_cut_in_any_plan(browser, base: str) -> None:
+    cut = {}
+    for width in (320, 390):
+        context = browser.new_context(viewport={"width": width, "height": 800}, is_mobile=True, has_touch=True)
+        page = context.new_page()
+        page.goto(base + "field_card.html", wait_until="load")
+        for plan in DATA["plans"]:
+            pick(page, "fc-plan", plan["id"])
+            cut[f"{width} {plan['id']}"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
+        open_options(page)
+        page.locator(f".fc-plan-name[data-plan={DATA['plans'][-1]['id']}] .fc-access summary").click()
+        cut[f"{width} opened"] = page.evaluate(reading_floor.CUT_OFF, None)[:4]
+        context.close()
+    cut = {key: found for key, found in cut.items() if found}
+    check("320 and 390 px: no text of the card is cut or runs off the screen, in any plan, opened or closed", not cut, cut)
 
 
 def overflow(browser, base: str) -> None:
@@ -217,6 +378,7 @@ def calendar_file(browser, base: str) -> None:
     page.goto(base + "field_card.html", wait_until="load")
     pick(page, "fc-plan", "plan_b")
     pick(page, "fc-slot", "afternoon")
+    open_options(page)
     page.fill("#fc-date", "2026-11-24")
     page.dispatch_event("#fc-date", "change")
     with page.expect_download() as caught:
@@ -244,7 +406,7 @@ FIRST_PAINT_HOURS = {"day": "2026-11-02T10:00:00-05:00", "night": "2026-11-02T22
 FIRST_PAINT_WIDTHS = (320, 359, 360, 390, 412, 480)  # px: the room for that line changes at 360 and 480
 # The header's parts, each part of the shots' panel and its first shot shown: where each starts and
 # how tall it is, and the screen's height.
-LAYOUT = """() => { const parts = [...['#fc-now', '.fc-sun-slots', '.fc-tools', '.fc-panel-shots'].map(s => [s, document.querySelector(s)]),
+LAYOUT = """() => { const parts = [...['#fc-now', '.fc-sun-slots', '.fc-opts', '.fc-panel-shots'].map(s => [s, document.querySelector(s)]),
     ...[...document.querySelectorAll('.fc-panel-shots > *')].map((e, i) => [`.fc-panel-shots > :nth-child(${i + 1})`, e]),
     ['first shot shown', [...document.querySelectorAll('.fc-shot')].find(e => e.checkVisibility())]];
   return {height: innerHeight, parts: Object.fromEntries(parts.filter(([, e]) => e && e.checkVisibility()).map(([s, e]) => {
@@ -301,7 +463,10 @@ def without_javascript(browser, base: str) -> None:
     context = browser.new_context(java_script_enabled=False, **PHONE)
     page = context.new_page()
     page.goto(base + "field_card.html", wait_until="load")
+    open_options(page)
     check("no JavaScript: no calendar button that could not work", not page.locator("#fc-ics").is_visible())
+    focus_clears_the_bar(page, "no JavaScript")
+    access_folds(page, "no JavaScript")
     switching(page, "no JavaScript")
     readability(page, "no JavaScript")
     context.close()
@@ -328,6 +493,10 @@ def in_home_dialog(browser, base: str) -> None:
     root = "#field-card-modal #field-card-app"
     check("home page dialog opens the card", page.locator("#field-card-modal").is_visible())
     readability(page, "home page dialog", root)
+    focus_clears_the_bar(page, "home page dialog", root)
+    labels_sit_with_their_groups(page, "home page dialog", root)
+    instructions_use_the_column(page, "home page dialog", root)
+    access_folds(page, "home page dialog", root)
     switching(page, "home page dialog", root)
     page.keyboard.press("Escape")
     check("home page dialog closes with Escape, without errors", not page.locator("#field-card-modal").is_visible() and not errors, errors)
@@ -558,6 +727,7 @@ def axe_states(browser, base: str) -> None:
         page = context.new_page()
         page.goto(base + "field_card.html", wait_until="load")
         if night:
+            open_options(page)
             page.locator("label.fc-toggle", has_text="Pantalla de noche").click()
         page.add_script_tag(content=source)
         found = page.evaluate(run)
@@ -739,6 +909,10 @@ def phone(browser, base: str) -> None:
     errors: list[str] = []
     page = open_card(context, base, errors)
     readability(page, "phone")
+    labels_sit_with_their_groups(page, "phone")
+    focus_clears_the_bar(page, "phone")
+    instructions_use_the_column(page, "phone")
+    access_folds(page, "phone")
     switching(page, "phone")
     thumb_zone(page, "phone")
     memory(page, "phone")
@@ -772,7 +946,7 @@ def main() -> int:
     base = f"http://127.0.0.1:{server.server_address[1]}/"
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(headless=True, args=["--no-sandbox"], **qa_matrix.browser_options())
-        for step in (phone, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
+        for step in (phone, first_shot_on_first_screen, nothing_cut_in_any_plan, clock_cases, calendar_file, without_javascript, first_paint_is_the_final_layout, reduced_motion_and_print, in_home_dialog, page_behind_home_dialog,
                      shots_with_plans, home_dialog_focus_after_resize, damaged_memory, your_gear,
                      overflow, axe_states):
             guarded(step, browser, base)

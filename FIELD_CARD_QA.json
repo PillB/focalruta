@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "checks": 70,
+  "checks": 82,
   "failures": [],
   "results": [
     {
@@ -12,6 +12,45 @@
       "name": "phone: every control at least 44 × 44 px",
       "pass": true,
       "detail": []
+    },
+    {
+      "name": "phone: each group's label sits with its choices, not with the text above",
+      "pass": true,
+      "detail": [
+        {
+          "legend": "Plan",
+          "beside": true,
+          "above": Infinity,
+          "below": 8
+        },
+        {
+          "legend": "Luz",
+          "beside": true,
+          "above": 25,
+          "below": 8
+        },
+        {
+          "legend": "Con quién",
+          "beside": true,
+          "above": 17,
+          "below": 8
+        }
+      ]
+    },
+    {
+      "name": "phone: no focused control hides under the section bar",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "phone: the shot list's instructions use the column's width",
+      "pass": true,
+      "detail": "100 % of the column"
+    },
+    {
+      "name": "phone: each plan's access note is one line that opens to the whole note",
+      "pass": true,
+      "detail": {}
     },
     {
       "name": "phone: plan C at night shows C01's night settings",
@@ -98,6 +137,16 @@
       "detail": []
     },
     {
+      "name": "portrait screens 390 px wide and wider: the first shot's name and exposure show on the first screen, page and dialog",
+      "pass": true,
+      "detail": {}
+    },
+    {
+      "name": "320 and 390 px: no text of the card is cut or runs off the screen, in any plan, opened or closed",
+      "pass": true,
+      "detail": {}
+    },
+    {
       "name": "Lima 15:00Z read from Madrid opens on day",
       "pass": true,
       "detail": "Ahora en Lima es de día. En 7 h 37 min empieza la hora dorada (17:37). Puesta de sol: rumbo 260° (oeste)."
@@ -147,6 +196,16 @@
       "name": "no JavaScript: no calendar button that could not work",
       "pass": true,
       "detail": null
+    },
+    {
+      "name": "no JavaScript: no focused control hides under the section bar",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no JavaScript: each plan's access note is one line that opens to the whole note",
+      "pass": true,
+      "detail": {}
     },
     {
       "name": "no JavaScript: plan C at night shows C01's night settings",
@@ -222,6 +281,45 @@
       "name": "home page dialog: every control at least 44 × 44 px",
       "pass": true,
       "detail": []
+    },
+    {
+      "name": "home page dialog: no focused control hides under the section bar",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "home page dialog: each group's label sits with its choices, not with the text above",
+      "pass": true,
+      "detail": [
+        {
+          "legend": "Plan",
+          "beside": true,
+          "above": Infinity,
+          "below": 8
+        },
+        {
+          "legend": "Luz",
+          "beside": true,
+          "above": 25,
+          "below": 8
+        },
+        {
+          "legend": "Con quién",
+          "beside": true,
+          "above": 17,
+          "below": 8
+        }
+      ]
+    },
+    {
+      "name": "home page dialog: the shot list's instructions use the column's width",
+      "pass": true,
+      "detail": "100 % of the column"
+    },
+    {
+      "name": "home page dialog: each plan's access note is one line that opens to the whole note",
+      "pass": true,
+      "detail": {}
     },
     {
       "name": "home page dialog: plan C at night shows C01's night settings",
@@ -485,14 +583,14 @@
       "detail": null
     }
   ],
-  "audited_at": "2026-11-03T09:27:26.610939+00:00",
-  "audited_commit": "929c49cfac87341b853e70af6e2e8d2ca844999d",
+  "audited_at": "2026-12-07T18:43:57.969836+00:00",
+  "audited_commit": "afd9771a6829efbf66c01bd0757b02f28cae2c2d",
   "audited_artifacts": {
-    "data/plans.json": "03029a8656b79b6bb57c69667d62bb0c989a5e4ece3a6825b5bdf6b8ee05678a",
-    "dist/canon6d_sota_hosted/field_card.html": "493a2b134ff0cf9b46ea0f6da49af82d6f26e4c7473a39da768eaf9c6d7a09f7",
-    "dist/canon6d_sota_hosted/index.html": "171a8e5ad8848e15bfb5cd2e1c6f21e35da91e341016eae650aa1d5a8e37b18c",
-    "dist/canon6d_sota_hosted/sw.js": "5b982eebe132a72a148b26501eb911a4e4197dcd1fd0e705badc08420bc29c96",
-    "field_card.html": "493a2b134ff0cf9b46ea0f6da49af82d6f26e4c7473a39da768eaf9c6d7a09f7",
+    "data/plans.json": "7e965ddb51ec73a74a74f5a6b127ed01e043917bcdcf12ab00582182830f24c3",
+    "dist/canon6d_sota_hosted/field_card.html": "9e16bb1f4298ae725fb5dd706466c69da1036db16d9f66b5204c6ab45a60f7d0",
+    "dist/canon6d_sota_hosted/index.html": "751110127708b29563b958a0e195d916e6991a52d1bdb357ce171d046ad9a196",
+    "dist/canon6d_sota_hosted/sw.js": "161cd573d4b02088af6373d9b5b5853fa266557f4947e85a5dd2557c29e0db2a",
+    "field_card.html": "9e16bb1f4298ae725fb5dd706466c69da1036db16d9f66b5204c6ab45a60f7d0",
     "tests/fixtures/sw_live_9cd3044.js": "ead02b784dc27f1715c557f157e7761fe35b1aeeee5fab94ab7f5d256ffc5467"
   }
 }
